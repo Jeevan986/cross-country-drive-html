@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milpitas → Queens: Cross-Country Road Trip</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface-1: #fcfcfb;
+  --page: #f9f9f7;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --grid: #e1e0d9;
+  --baseline: #c3c2b7;
+  --border: rgba(11,11,11,0.10);
+  --series-1: #2a78d6; /* blue */
+  --series-2: #eb6834; /* orange */
+  --series-3: #1baf7a; /* aqua */
+  --series-4: #eda100; /* yellow */
+  --series-5: #e87ba4; /* magenta */
+  --series-6: #008300; /* green */
+  --series-7: #4a3aa7; /* violet */
+  --series-8: #e34948; /* red */
+  --good: #0ca30c;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--page);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #1c5cab, #2a78d6 25%, #1baf7a 55%, #eda100 80%, #e34948);
+  background-size: 300% 300%;
+  animation: heroShift 18s ease infinite;
+}
+@keyframes heroShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 100%);
+}
+.hero-content { position: relative; z-index: 2; color: #fff; }
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  margin: 0 0 12px;
+  font-weight: 800;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.35);
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 0.2s;
+}
+.hero p.sub {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  max-width: 680px;
+  margin: 0 auto 28px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 0.5s;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+}
+.hero-stats {
+  display: flex; gap: 28px; flex-wrap: wrap; justify-content: center;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 0.8s;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.14);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 14px;
+  padding: 16px 22px;
+  min-width: 120px;
+}
+.hero-stat .num { font-size: 1.8rem; font-weight: 800; display: block; }
+.hero-stat .lbl { font-size: 0.78rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.06em; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scroll-cue {
+  position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+  z-index: 2; color: #fff; font-size: 1.6rem;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 10px); }
+}
+
+/* ---------- ROUTE MAP STRIP ---------- */
+.route-strip {
+  padding: 60px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.route-strip h2 { text-align: center; }
+.route-line {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  gap: 4px;
+  padding: 30px 10px;
+  scrollbar-width: thin;
+}
+.route-node {
+  flex: 0 0 auto;
+  text-align: center;
+  min-width: 92px;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  position: relative;
+  padding-top: 22px;
+}
+.route-node::before {
+  content: "";
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--series-1);
+  border: 3px solid var(--surface-1);
+  box-shadow: 0 0 0 2px var(--series-1);
+}
+.route-node.rest::before { background: var(--series-6); box-shadow: 0 0 0 2px var(--series-6); }
+.route-node::after {
+  content: "";
+  position: absolute; top: 6px; left: -50%; width: 100%; height: 2px;
+  background: var(--baseline); z-index: -1;
+}
+.route-node:first-child::after { display: none; }
+.route-node b { display: block; color: var(--text-primary); font-size: 0.78rem; }
+
+/* ---------- DAY SECTIONS ---------- */
+.legs {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.leg-header {
+  text-align: center;
+  margin: 70px 0 30px;
+}
+.leg-header .tag {
+  display: inline-block;
+  background: var(--series-1);
+  color: #fff;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.leg-header.leg2 .tag { background: var(--series-2); }
+.leg-header.rest .tag { background: var(--series-6); }
+
+.day-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  margin: 0 auto 40px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(11,11,11,0.06);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.day-card.visible { opacity: 1; transform: translateY(0); }
+
+.day-banner {
+  position: relative;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+  overflow: hidden;
+}
+.day-banner::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.05) 60%);
+}
+.day-banner img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 8s ease;
+}
+.day-card.visible .day-banner img { transform: scale(1); }
+.day-banner-content {
+  position: relative; z-index: 2; padding: 18px 26px;
+}
+.day-num {
+  font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; opacity: 0.9;
+}
+.day-title { font-size: 1.5rem; font-weight: 800; margin: 2px 0 0; }
+
+.day-body { padding: 24px 26px 28px; }
+
+.quickstats {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 20px;
+}
+.qstat {
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex; align-items: center; gap: 6px;
+}
+.qstat b { color: var(--text-primary); }
+
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-bottom: 10px;
+}
+.info-block h4 {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  display: flex; align-items: center; gap: 6px;
+}
+.info-block p { margin: 0; font-size: 0.92rem; color: var(--text-secondary); }
+.info-block.lodging p b { color: var(--text-primary); }
+
+.park-focus {
+  margin-top: 18px;
+  background: linear-gradient(135deg, rgba(27,175,122,0.08), rgba(42,120,214,0.06));
+  border: 1px solid rgba(27,175,122,0.25);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.park-focus h4 {
+  margin: 0 0 10px; color: var(--series-3); font-size: 0.95rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.park-facts {
+  display: flex; flex-wrap: wrap; gap: 8px 20px;
+  font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 8px;
+}
+.park-facts span b { color: var(--text-primary); }
+.difficulty {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+}
+.diff-moderate { background: rgba(237,161,0,0.18); color: #8a6200; }
+.diff-easy { background: rgba(27,175,122,0.18); color: #0d7a54; }
+.diff-challenging { background: rgba(227,73,72,0.18); color: #a32b2a; }
+
+.timeline {
+  margin-top: 20px;
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.timeline h4 {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  display: flex; align-items: center; gap: 6px;
+}
+.timeline-row {
+  display: flex;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--grid);
+  font-size: 0.86rem;
+}
+.timeline-row:last-child { border-bottom: none; }
+.timeline-time {
+  flex: 0 0 92px;
+  font-weight: 700;
+  color: var(--series-1);
+  font-variant-numeric: tabular-nums;
+}
+.timeline-row.hike .timeline-time { color: var(--series-3); }
+.timeline-row.arrive .timeline-time { color: var(--series-2); }
+.timeline-desc { color: var(--text-secondary); flex: 1; }
+.timeline-desc b { color: var(--text-primary); }
+.sunset-note {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex; align-items: center; gap: 6px;
+}
+
+.cost-pill {
+  margin-top: 16px;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--series-1);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.rest-card .day-banner { background: linear-gradient(120deg,#4a3aa7,#2a78d6); }
+
+/* ---------- SUMMARY TABLE ---------- */
+.summary-wrap {
+  max-width: 1100px; margin: 60px auto; padding: 0 20px;
+}
+.table-scroll { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+table.summary {
+  width: 100%; border-collapse: collapse; background: var(--surface-1);
+  font-size: 0.86rem; min-width: 760px;
+}
+table.summary th {
+  background: var(--page); text-align: left; padding: 12px 14px;
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--text-muted); border-bottom: 1px solid var(--grid);
+  position: sticky; top: 0;
+}
+table.summary td {
+  padding: 12px 14px; border-bottom: 1px solid var(--grid); color: var(--text-secondary);
+}
+table.summary tr:last-child td { border-bottom: none; }
+table.summary td:first-child { font-weight: 700; color: var(--text-primary); }
+table.summary tr:hover { background: rgba(42,120,214,0.05); }
+
+/* ---------- COST CHARTS ---------- */
+.cost-section {
+  max-width: 1100px; margin: 60px auto; padding: 0 20px;
+}
+.cost-grid {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px;
+  align-items: start;
+}
+@media (max-width: 820px) { .cost-grid { grid-template-columns: 1fr; } }
+
+.chart-card {
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px;
+}
+.chart-card h3 { margin-top: 0; font-size: 1rem; }
+
+.bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.bar-label { width: 130px; font-size: 0.82rem; color: var(--text-secondary); flex-shrink: 0; }
+.bar-track { flex: 1; background: var(--grid); border-radius: 6px; height: 22px; position: relative; overflow: hidden; }
+.bar-fill {
+  height: 100%; border-radius: 6px; width: 0;
+  transition: width 1.2s cubic-bezier(.22,1,.36,1);
+  display: flex; align-items: center; justify-content: flex-end; padding-right: 8px;
+}
+.bar-fill span { color: #fff; font-size: 0.76rem; font-weight: 700; }
+.chart-card.visible .bar-fill { width: var(--w); }
+
+.pie-wrap { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; justify-content: center; }
+.pie {
+  width: 190px; height: 190px; border-radius: 50%;
+  background: conic-gradient(var(--grid) 0 100%);
+  transition: background 1.4s ease;
+  flex-shrink: 0;
+}
+.legend { display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; }
+.legend-item { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); }
+.legend-swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+.fee-list { list-style: none; padding: 0; margin: 0; }
+.fee-list li {
+  display: flex; justify-content: space-between; padding: 8px 0;
+  border-bottom: 1px solid var(--grid); font-size: 0.88rem; color: var(--text-secondary);
+}
+.fee-list li b { color: var(--text-primary); }
+.fee-list li.total { font-weight: 800; color: var(--text-primary); border-bottom: none; padding-top: 12px; }
+
+.pass-callout {
+  margin-top: 16px;
+  background: rgba(12,163,12,0.08);
+  border: 1px solid rgba(12,163,12,0.3);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+.pass-callout b { color: var(--good); }
+
+/* ---------- PACKING / FOOD ---------- */
+.two-col-section {
+  max-width: 1100px; margin: 60px auto; padding: 0 20px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 24px;
+}
+.packing-card {
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 16px; padding: 22px 24px;
+}
+.packing-card h3 { margin-top: 0; font-size: 1rem; display: flex; gap: 8px; align-items: center; }
+.packing-card ul { margin: 0; padding-left: 20px; color: var(--text-secondary); font-size: 0.88rem; }
+.packing-card li { margin-bottom: 6px; }
+
+.reservations {
+  max-width: 1100px; margin: 60px auto; padding: 0 20px;
+}
+.reserv-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px;
+}
+.reserv-item {
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-left: 4px solid var(--series-3);
+  border-radius: 10px; padding: 14px 16px; font-size: 0.86rem; color: var(--text-secondary);
+}
+.reserv-item b { color: var(--text-primary); display: block; margin-bottom: 2px; }
+
+.contingency {
+  max-width: 1100px; margin: 60px auto 100px; padding: 0 20px;
+}
+.contingency-item {
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-left: 4px solid var(--series-4);
+  border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; font-size: 0.9rem; color: var(--text-secondary);
+}
+.contingency-item b { color: var(--text-primary); }
+
+footer {
+  text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.8rem;
+}
+
+.section-title {
+  text-align: center; font-size: 1.8rem; margin-bottom: 8px;
+}
+.section-sub {
+  text-align: center; color: var(--text-secondary); margin-top: 0; margin-bottom: 40px;
+}
+
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Milpitas, CA &rarr; Queens, NY</h1>
+    <p class="sub">A 15-day, ~3,510-mile cross-country road trip through 10 states — national parks, scenic byways, campfires, and family time in Denver.<br><b>September 19 &ndash; October 3, 2026</b></p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">15</span><span class="lbl">Days</span></div>
+      <div class="hero-stat"><span class="num">3,510</span><span class="lbl">Miles</span></div>
+      <div class="hero-stat"><span class="num">7</span><span class="lbl">National Parks</span></div>
+      <div class="hero-stat"><span class="num">~$2,200</span><span class="lbl">Est. Total Cost</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue">&#8595;</div>
+</section>
+
+<div class="route-strip">
+  <h2 class="section-title">The Route</h2>
+  <p class="section-sub">10 states, coast to coast</p>
+  <div class="route-line" id="routeLine">
+    <div class="route-node"><b>Milpitas</b>CA</div>
+    <div class="route-node"><b>Mt. Shasta</b>CA</div>
+    <div class="route-node"><b>Crater Lake</b>OR</div>
+    <div class="route-node"><b>Boise</b>ID</div>
+    <div class="route-node"><b>Grand Teton</b>WY</div>
+    <div class="route-node"><b>Yellowstone</b>WY</div>
+    <div class="route-node"><b>Saratoga</b>WY</div>
+    <div class="route-node rest"><b>Denver</b>CO (rest)</div>
+    <div class="route-node"><b>Rocky Mtn NP</b>CO</div>
+    <div class="route-node"><b>Scottsbluff</b>NE</div>
+    <div class="route-node"><b>Badlands</b>SD</div>
+    <div class="route-node"><b>Sioux Falls</b>SD</div>
+    <div class="route-node"><b>Indiana Dunes</b>IN</div>
+    <div class="route-node"><b>Cuyahoga Valley</b>OH</div>
+    <div class="route-node"><b>Queens</b>NY</div>
+  </div>
+</div>
+
+<div class="legs" id="legs"></div>
+
+<div class="summary-wrap reveal">
+  <h2 class="section-title">Master Summary Table</h2>
+  <p class="section-sub">Every day at a glance</p>
+  <div class="table-scroll">
+    <table class="summary" id="summaryTable">
+      <thead>
+        <tr><th>Day</th><th>Route</th><th>Drive Time</th><th>Distance</th><th>Key Hike / Focus</th><th>Accommodation</th><th>Est. Cost</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="cost-section reveal">
+  <h2 class="section-title">Cost Breakdown &amp; Park Pass Analysis</h2>
+  <p class="section-sub">~$2,203 estimated total trip cost</p>
+  <div class="cost-grid">
+    <div class="chart-card" id="barChart">
+      <h3>Cost by Category</h3>
+      <div id="barRows"></div>
+    </div>
+    <div class="chart-card" id="pieChart">
+      <h3>Spending Split</h3>
+      <div class="pie-wrap">
+        <div class="pie" id="pieEl"></div>
+        <div class="legend" id="pieLegend"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card reveal" style="margin-top:24px;">
+    <h3>National Park Entrance Fees</h3>
+    <ul class="fee-list" id="feeList"></ul>
+    <div class="pass-callout">
+      Buy the <b>America the Beautiful Interagency Pass ($80)</b> — pays for itself by Day 5 and saves <b>&gt;$100</b> total vs. paying individual entrance fees ($185).
+    </div>
+  </div>
+</div>
+
+<div class="two-col-section">
+  <div class="packing-card reveal">
+    <h3>&#9978; Camping Gear</h3>
+    <ul>
+      <li>2–3 person weatherproof tent with rainfly &amp; footprint</li>
+      <li>Sleeping bag (rated 20°F–30°F for high-altitude nights)</li>
+      <li>Insulated sleeping pad (R-value ≥ 3.0)</li>
+      <li>Portable camp stove (Jetboil/Coleman) + propane</li>
+      <li>Headlamps + spare batteries</li>
+      <li>Camp chairs &amp; folding table / cutting board</li>
+    </ul>
+  </div>
+  <div class="packing-card reveal">
+    <h3>&#128218; Hiking Gear</h3>
+    <ul>
+      <li>Sturdy, broken-in trail shoes or hiking boots</li>
+      <li>Hydration pack (3-liter+)</li>
+      <li>Trekking poles (Sky Pond &amp; Cascade Canyon descents)</li>
+      <li>Bear spray (mandatory in Grand Teton &amp; Yellowstone)</li>
+      <li>Merino wool hiking socks (4–5 pairs)</li>
+      <li>Layered clothing: base layer, fleece, packable rain jacket</li>
+    </ul>
+  </div>
+  <div class="packing-card reveal">
+    <h3>&#128663; Road Trip Essentials</h3>
+    <ul>
+      <li>Heavy-duty cooler (Yeti/RTIC, holds ice 3+ days)</li>
+      <li>12V charger &amp; high-capacity power bank</li>
+      <li>Paper road atlas for zero-service zones (WY/SD)</li>
+      <li>Car emergency kit (jumper cables, tire inflator, first aid)</li>
+      <li>Trash bags &amp; wet wipes</li>
+    </ul>
+  </div>
+  <div class="packing-card reveal">
+    <h3>&#127831; Food &amp; Grocery Strategy</h3>
+    <ul>
+      <li><b>Breakfast:</b> instant oatmeal, cold brew, granola bars, bananas</li>
+      <li><b>Trail lunch:</b> tortilla wraps, apples, trail mix, jerky, electrolytes</li>
+      <li><b>Dinner:</b> one-pot couscous, campstove quesadillas</li>
+      <li><b>Backup:</b> 2–3 Backpacker's Pantry / Mountain House meals</li>
+    </ul>
+  </div>
+</div>
+
+<div class="reservations reveal">
+  <h2 class="section-title">Mandatory Advance Reservations</h2>
+  <p class="section-sub">Book via Recreation.gov — 1 to 6 months ahead</p>
+  <div class="reserv-grid">
+    <div class="reserv-item"><b>Mazama Campground</b>Crater Lake NP</div>
+    <div class="reserv-item"><b>Gros Ventre Campground</b>Grand Teton NP</div>
+    <div class="reserv-item"><b>Madison Campground</b>Yellowstone NP</div>
+    <div class="reserv-item"><b>Cedar Pass Campground</b>Badlands NP</div>
+    <div class="reserv-item"><b>Dunewood Campground</b>Indiana Dunes NP</div>
+    <div class="reserv-item"><b>RMNP Timed Entry Permit+</b>Bear Lake Road — rolling release 30 days prior</div>
+  </div>
+</div>
+
+<div class="contingency reveal">
+  <h2 class="section-title">Seasonal Contingency Routes</h2>
+  <div class="contingency-item">
+    <b>High-altitude passes:</b> Trail Ridge Road (RMNP) &amp; Yellowstone/Wyoming passes can see snow closures outside mid-summer. If closed, reroute south along I-80 through Southern Wyoming directly into Nebraska.
+  </div>
+  <div class="contingency-item">
+    <b>Wildfire season (Jul–Sep):</b> PNW/Cascades smoke may require shifting Leg 1 directly east through Nevada (I-80 via Elko/Ruby Mountains) toward Salt Lake City and Grand Teton.
+  </div>
+</div>
+
+<footer>Cross-Country Road Trip Itinerary &middot; Milpitas, CA &rarr; Queens, NY &middot; 15 Days, ~3,510 miles</footer>
+
+<script>
+const IMAGES = {
+  shasta: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Mount_Shasta%2C_Lake_Siskiyou%2C_SW_view.jpg/1280px-Mount_Shasta%2C_Lake_Siskiyou%2C_SW_view.jpg",
+  craterlake: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Crater_Lake_winter_pano2.jpg/1280px-Crater_Lake_winter_pano2.jpg",
+  boise: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Boise_Skyline%2C_JUMP.jpg/1280px-Boise_Skyline%2C_JUMP.jpg",
+  teton: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Schwabacher_landing_reflection_Grand_Teton_national_park_-_Flickr_-_Mferbfriske.jpg/1280px-Schwabacher_landing_reflection_Grand_Teton_national_park_-_Flickr_-_Mferbfriske.jpg",
+  yellowstone: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Yellowstone_National_Park_%28WY%2C_USA%29%2C_Grand_Prismatic_Spring_--_2022_--_2514.jpg/1280px-Yellowstone_National_Park_%28WY%2C_USA%29%2C_Grand_Prismatic_Spring_--_2022_--_2514.jpg",
+  saratoga: "https://upload.wikimedia.org/wikipedia/commons/4/40/SaratogaWY_MainStreet.jpg",
+  denver: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Denver_Skyline_-_Illustration.jpg/1280px-Denver_Skyline_-_Illustration.jpg",
+  rmnp: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Trail_Ridge_Road%2C_Rocky_Mountains_National_Park_20110824_1.jpg/1280px-Trail_Ridge_Road%2C_Rocky_Mountains_National_Park_20110824_1.jpg",
+  scottsbluff: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Scotts_Bluff_National_Monument_-_Nebraska_%2814439451582%29.jpg/1280px-Scotts_Bluff_National_Monument_-_Nebraska_%2814439451582%29.jpg",
+  badlands: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Badlands_along_South_Dakota_Highway_44_in_Badlands_National_Park%2C_near_Scenic_Pass%2C_2009_%281%29.jpg/1280px-Badlands_along_South_Dakota_Highway_44_in_Badlands_National_Park%2C_near_Scenic_Pass%2C_2009_%281%29.jpg",
+  siouxfalls: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Falls_Park%2C_Sioux_Falls%2C_SD_-_53746972050.jpg/1280px-Falls_Park%2C_Sioux_Falls%2C_SD_-_53746972050.jpg",
+  dunes: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Dune_Succession_Trail_at_West_Beach%2C_Indiana_Dunes_National_Park.jpg/1280px-Dune_Succession_Trail_at_West_Beach%2C_Indiana_Dunes_National_Park.jpg",
+  cuyahoga: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Brandywine_Falls_%2837927279572%29.jpg/1280px-Brandywine_Falls_%2837927279572%29.jpg",
+  queens: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Flushing_Meadows_Corona_Park_Unisphere_002.jpg/1280px-Flushing_Meadows_Corona_Park_Unisphere_002.jpg"
+};
+
+const DAYS = [
+[
+{
+  leg: "leg1", day: "Day 1", date: "Saturday, Sep 19, 2026", title: "Milpitas, CA → McCloud, CA", img: IMAGES.shasta,
+  drive: "4h 30m", dist: "290 mi", dep: "8:30 AM", sunset: "7:12 PM",
+  scenic: "Sundial Bridge (Redding), Castle Crags State Park views",
+  lunch: "Black Bear Diner, Redding, CA",
+  fuel: "Redding, CA (Chevron)", grocery: "Safeway, Redding, CA",
+  am: "Drive to Redding, lunch &amp; grocery stop, continue to McCloud",
+  pm: "Walk 1.5-mile loop around McCloud Falls (Lower/Middle/Upper), then campfire &amp; stargazing beneath Mount Shasta",
+  lodging: "Fowler Campground (USFS) $18/night &mdash; or McCloud Hotel ~$180/night / Best Western Plus Tree House ~$160/night",
+  cost: "$115", costBreak: "Fuel $50 &middot; Food $45 &middot; Camping $20",
+  timeline: [
+    ["8:00 AM", "Wake, breakfast", ""],
+    ["8:30 AM", "Depart Milpitas", ""],
+    ["10:00 AM", "Fuel + coffee stop, Vacaville", ""],
+    ["12:00 PM", "Sundial Bridge photo stop, Redding", ""],
+    ["12:45 PM", "Lunch — Black Bear Diner, Redding", ""],
+    ["1:30 PM", "Grocery stop — Safeway, Redding (cooler ice, dry goods)", ""],
+    ["2:00 PM", "Castle Crags State Park scenic viewpoint", ""],
+    ["3:00 PM", "Arrive McCloud, set up camp at Fowler Campground", "arrive"],
+    ["3:45 PM", "Hike McCloud Falls loop (1.5 mi, ~1 hr)", "hike"],
+    ["5:00 PM", "Free time / rest at camp", ""],
+    ["6:30 PM", "Dinner at camp", ""],
+    ["7:12 PM", "Sunset — campfire &amp; stargazing under Mt. Shasta", ""]
+  ]
+},
+{
+  leg: "leg1", day: "Day 2", date: "Sunday, Sep 20, 2026", title: "Mount Shasta, CA → Crater Lake NP, OR", img: IMAGES.craterlake,
+  drive: "2h 45m", dist: "145 mi", dep: "8:30 AM", sunset: "7:10 PM",
+  scenic: "Volcanic Legacy Scenic Byway, Upper Klamath Lake",
+  lunch: "Beckie's Cafe, Union Creek (homemade pie)",
+  fuel: "Klamath Falls, OR", grocery: "Fred Meyer, Klamath Falls, OR",
+  am: "Drive to Crater Lake via Klamath Falls, set up camp, then hike Garfield Peak Trail",
+  pm: "Drive Rim Drive to Cloudcap &amp; Phantom Ship Overlooks, sunset at Rim Village",
+  lodging: "Mazama Campground (in-park) $23/night &mdash; or Crater Lake Lodge $250+/night / Prospect Historic Hotel $150/night",
+  cost: "$100", costBreak: "Fuel $30 &middot; Food $45 &middot; Camping $25",
+  park: {
+    name: "Crater Lake National Park", hike: "Garfield Peak Trail",
+    dist: "3.6 mi RT", gain: "1,010 ft", time: "2–2.5 hrs", diff: "Moderate",
+    why: "Panoramic vistas of the sapphire lake, Wizard Island, and Phantom Ship without rim-walk crowds.",
+    best: "Early morning or late afternoon golden hour", permit: "None (standard entrance fee)", total: "6–8 hrs"
+  },
+  timeline: [
+    ["8:00 AM", "Wake, break camp", ""],
+    ["8:30 AM", "Depart McCloud", ""],
+    ["9:45 AM", "Fuel stop, Klamath Falls, OR", ""],
+    ["10:15 AM", "Grocery stop — Fred Meyer, Klamath Falls", ""],
+    ["11:15 AM", "Arrive Crater Lake NP, set up camp at Mazama Campground", "arrive"],
+    ["12:00 PM", "Lunch — Beckie's Cafe, Union Creek (en route/backtrack for pie)", ""],
+    ["1:30 PM", "Hike Garfield Peak Trail (3.6 mi RT, ~2–2.5 hrs)", "hike"],
+    ["4:00 PM", "Drive Rim Drive — Cloudcap &amp; Phantom Ship Overlooks", ""],
+    ["5:45 PM", "Free time / relax at camp", ""],
+    ["6:45 PM", "Dinner at camp", ""],
+    ["7:10 PM", "Sunset at Rim Village Overlook", ""]
+  ]
+},
+{
+  leg: "leg1", day: "Day 3", date: "Monday, Sep 21, 2026", title: "Crater Lake, OR → Boise, ID", img: IMAGES.boise,
+  drive: "5h 15m", dist: "315 mi", dep: "8:30 AM", sunset: "7:45 PM",
+  scenic: "Malheur National Wildlife Refuge, Oregon High Desert Byway",
+  lunch: "Pine Room Steakhouse or local diner, Burns, OR",
+  fuel: "Burns, OR", grocery: "WinCo Foods, Boise, ID",
+  am: "Long drive across Oregon high desert to Boise",
+  pm: "Walk or bike the Boise River Greenbelt, explore downtown, dine in the Basque Block",
+  lodging: "Hyatt Place Boise Downtown ~$160/night &mdash; or Red Lion Hotel Boise Downtowner ~$100/night",
+  cost: "$230", costBreak: "Fuel $55 &middot; Food $65 &middot; Hotel $110",
+  timeline: [
+    ["8:00 AM", "Wake, break camp", ""],
+    ["8:30 AM", "Depart Crater Lake", ""],
+    ["11:00 AM", "Malheur National Wildlife Refuge scenic stop", ""],
+    ["1:00 PM", "Lunch — Pine Room Steakhouse, Burns, OR", ""],
+    ["1:45 PM", "Fuel stop, Burns, OR", ""],
+    ["4:45 PM", "Grocery stop — WinCo Foods, Boise", ""],
+    ["5:15 PM", "Arrive Boise, check into hotel", "arrive"],
+    ["6:00 PM", "Walk/bike the Boise River Greenbelt", ""],
+    ["6:45 PM", "Dinner in the Basque Block", ""],
+    ["7:45 PM", "Sunset — explore downtown Boise", ""]
+  ]
+},
+{
+  leg: "leg1", day: "Day 4", date: "Tuesday, Sep 22, 2026", title: "Boise, ID → Grand Teton NP, WY", img: IMAGES.teton,
+  drive: "4h 45m", dist: "275 mi", dep: "8:30 AM", sunset: "7:22 PM",
+  scenic: "Craters of the Moon, Snake River Canyon, Teton Pass Highway",
+  lunch: "Picnic or local cafe, Victor, ID",
+  fuel: "Idaho Falls, ID", grocery: "Albertsons, Jackson, WY",
+  am: "Drive to Grand Teton via Craters of the Moon, arrive by late afternoon",
+  pm: "Quick Jackson Town Square stop, set up camp, sunset at Schwabacher Landing",
+  lodging: "Gros Ventre Campground (in-park) $38/night &mdash; or Virginian Lodge $220/night / Super 8 Jackson Hole $170/night",
+  cost: "$125", costBreak: "Fuel $50 &middot; Food $35 &middot; Camping $40",
+  park: {
+    name: "Grand Teton National Park", hike: "Cascade Canyon Trail (via Jenny Lake Boat Shuttle)",
+    dist: "9.1 mi RT", gain: "1,100 ft", time: "4.5–6 hrs", diff: "Challenging",
+    why: "Dramatic canyon walls, active moose sightings, Mount Owen and Grand Teton towering overhead. Hiked tomorrow morning.",
+    best: "Next-morning boat shuttle at park opening", permit: "Boat shuttle on-site; no hike permit", total: "4.5–6 hrs"
+  },
+  timeline: [
+    ["8:00 AM", "Wake, breakfast at hotel", ""],
+    ["8:30 AM", "Depart Boise", ""],
+    ["10:30 AM", "Craters of the Moon National Monument scenic stop", ""],
+    ["12:30 PM", "Fuel stop, Idaho Falls, ID", ""],
+    ["1:15 PM", "Lunch — picnic/cafe, Victor, ID", ""],
+    ["2:30 PM", "Teton Pass Highway scenic drive", ""],
+    ["3:15 PM", "Grocery stop — Albertsons, Jackson, WY", ""],
+    ["3:45 PM", "Arrive Jackson/Gros Ventre, set up camp", "arrive"],
+    ["4:30 PM", "Explore Jackson Town Square (antler arches)", ""],
+    ["6:00 PM", "Dinner at camp — early night, big hike tomorrow", ""],
+    ["6:45 PM", "Drive to Schwabacher Landing", ""],
+    ["7:22 PM", "Sunset behind the Cathedral Group", ""]
+  ]
+},
+{
+  leg: "leg1", day: "Day 5", date: "Wednesday, Sep 23, 2026", title: "Grand Teton &amp; Yellowstone (West Thumb / Old Faithful)", img: IMAGES.yellowstone,
+  drive: "3h 15m", dist: "120 mi", dep: "8:40 AM (to trailhead)", sunset: "7:20 PM",
+  scenic: "Oxbow Bend &amp; West Thumb Geyser Basin (viewed from the road en route), Old Faithful",
+  lunch: "Packed trail lunch, eaten at the trailhead after the hike",
+  fuel: "Grant Village, Yellowstone NP", grocery: "Grant Village General Store",
+  am: "8AM wake, Cascade Canyon hike via Jenny Lake boat shuttle, then drive to Yellowstone (scenic pull-offs only, no long stops)",
+  pm: "Grand Prismatic Spring overlook, Old Faithful, set up camp, stargazing at Madison Junction",
+  lodging: "Madison Campground (in-park) $30/night &mdash; or Old Faithful Snow Lodge ~$260/night / West Yellowstone hotel ~$180/night",
+  cost: "$105", costBreak: "Fuel $25 &middot; Food $50 &middot; Camping $30",
+  park: {
+    name: "Grand Teton — Cascade Canyon (AM)", hike: "Cascade Canyon Trail (via Jenny Lake Boat Shuttle)",
+    dist: "9.1 mi RT", gain: "1,100 ft", time: "4.5–6 hrs", diff: "Challenging",
+    why: "Dramatic canyon walls, active moose sightings, Mount Owen and Grand Teton towering overhead. Hiked this morning before driving north to Yellowstone.",
+    best: "First boat shuttle after 8AM wake — later start means more midday heat/crowds, worth it to sleep in", permit: "Boat shuttle on-site; no hike permit", total: "4.5–6 hrs"
+  },
+  timeline: [
+    ["8:00 AM", "Wake, quick breakfast, break camp", ""],
+    ["8:30 AM", "Drive to Jenny Lake trailhead", ""],
+    ["8:40 AM", "Jenny Lake boat shuttle across", ""],
+    ["9:00 AM", "Start Cascade Canyon Trail hike (9.1 mi RT)", "hike"],
+    ["1:30 PM", "Finish hike, packed trail lunch at Jenny Lake", ""],
+    ["2:10 PM", "Depart for Yellowstone (South Entrance) — Oxbow Bend &amp; West Thumb viewed from the road, no separate stops", ""],
+    ["3:55 PM", "Fuel + grocery — Grant Village General Store", ""],
+    ["4:15 PM", "Grand Prismatic Spring from Fairy Falls Trail overlook (~30 min)", ""],
+    ["4:55 PM", "Arrive Madison Campground, set up camp", "arrive"],
+    ["6:00 PM", "Old Faithful eruption viewing (short drive over)", ""],
+    ["7:00 PM", "Dinner at camp", ""],
+    ["7:20 PM", "Sunset — stargazing near Madison Junction / Firehole River", ""]
+  ]
+},
+{
+  leg: "leg1", day: "Day 6", date: "Thursday, Sep 24, 2026", title: "Yellowstone NP → Saratoga / Rawlins, WY", img: IMAGES.saratoga,
+  drive: "4h 45m", dist: "260 mi", dep: "9:15 AM (from trailhead)", sunset: "7:02 PM",
+  scenic: "Grand Canyon of the Yellowstone (Artist Point); Wind River Canyon &amp; Thermopolis viewed from the road only",
+  lunch: "Packed lunch at Artist Point, or The Cowboy Cafe in Dubois, WY if time allows",
+  fuel: "Lander, WY", grocery: "Safeway, Lander, WY",
+  am: "8AM wake, Mount Washburn hike, then Artist Point &amp; drive south to Saratoga (no long detour stops)",
+  pm: "Soak in free public Hobo Hot Springs, dinner in town",
+  lodging: "Saratoga Hot Springs Resort ~$170/night &mdash; or Best Western CottonTree Inn, Rawlins ~$110/night",
+  cost: "$205", costBreak: "Fuel $45 &middot; Food $50 &middot; Hotel $110",
+  park: {
+    name: "Yellowstone National Park", hike: "Mount Washburn Trail (from Dunraven Pass)",
+    dist: "6.2 mi RT", gain: "1,400 ft", time: "3–4 hrs", diff: "Moderate",
+    why: "Panoramic caldera views, fire lookout tower at the summit, high likelihood of bighorn sheep.",
+    best: "Later morning start (8AM wake) — watch for afternoon high-altitude storms building", permit: "None", total: "3–4 hrs"
+  },
+  timeline: [
+    ["8:00 AM", "Wake, breakfast, break camp", ""],
+    ["8:30 AM", "Drive to Dunraven Pass trailhead", ""],
+    ["9:15 AM", "Start Mount Washburn Trail hike (6.2 mi RT)", "hike"],
+    ["12:45 PM", "Finish hike, drive to Grand Canyon of the Yellowstone", ""],
+    ["1:15 PM", "Artist Point overlook, quick lunch stop", ""],
+    ["2:00 PM", "Depart Yellowstone, drive south (Wind River Canyon &amp; Thermopolis viewed from the road)", ""],
+    ["3:30 PM", "Fuel + grocery — Lander, WY (Safeway)", ""],
+    ["5:45 PM", "Arrive Saratoga, check into lodging", "arrive"],
+    ["6:15 PM", "Soak at free public Hobo Hot Springs", ""],
+    ["6:45 PM", "Dinner in town", ""],
+    ["7:02 PM", "Sunset — relax at Saratoga Hot Springs Resort", ""]
+  ]
+},
+{
+  leg: "leg1", day: "Day 7", date: "Friday, Sep 25, 2026", title: "Saratoga, WY → Denver, CO", img: IMAGES.denver,
+  drive: "3h 45m", dist: "215 mi", dep: "8:30 AM", sunset: "6:53 PM",
+  scenic: "Snowy Range Scenic Byway (WY-130), Medicine Bow Peak, Cache la Poudre River Canyon",
+  lunch: "The Silver Grill Cafe, Fort Collins, CO",
+  fuel: "Laramie, WY or Fort Collins, CO", grocery: "&mdash;",
+  am: "Scenic drive over Snowy Range Byway to Fort Collins",
+  pm: "Arrive Denver mid-afternoon — FAMILY TIME begins",
+  lodging: "Cousin's house in Denver ($0)",
+  cost: "$65", costBreak: "Fuel $35 &middot; Food $30",
+  timeline: [
+    ["8:00 AM", "Wake, breakfast, check out", ""],
+    ["8:30 AM", "Depart Saratoga", ""],
+    ["9:30 AM", "Snowy Range Scenic Byway (WY-130), Medicine Bow Peak overlook", ""],
+    ["11:30 AM", "Fuel stop, Laramie, WY", ""],
+    ["12:45 PM", "Lunch — The Silver Grill Cafe, Fort Collins, CO", ""],
+    ["1:45 PM", "Cache la Poudre River Canyon scenic drive", ""],
+    ["4:00 PM", "Arrive Denver — family time begins", "arrive"],
+    ["6:53 PM", "Sunset — evening with family"]
+  ]
+}
+],
+[
+{ leg: "rest", day: "Day 8", date: "Saturday, Sep 26, 2026", title: "Denver, CO — Family Time", img: IMAGES.denver,
+  drive: "0h 00m", dist: "0 mi", dep: "&mdash;", sunset: "6:51 PM",
+  scenic: "&mdash;", lunch: "&mdash;", fuel: "&mdash;", grocery: "&mdash;",
+  am: "Free time for family", pm: "Free time for family",
+  lodging: "Cousin's house in Denver ($0)", cost: "$0", costBreak: "Zero road trip expenses",
+  timeline: [
+    ["&mdash;", "No driving today &mdash; open family day", ""]
+  ]
+},
+{ leg: "rest", day: "Day 9", date: "Sunday, Sep 27, 2026", title: "Denver, CO — Family Time", img: IMAGES.denver,
+  drive: "0h 00m", dist: "0 mi", dep: "&mdash;", sunset: "6:49 PM",
+  scenic: "&mdash;", lunch: "&mdash;", fuel: "&mdash;", grocery: "&mdash;",
+  am: "Free time for family", pm: "Free time for family",
+  lodging: "Cousin's house in Denver ($0)", cost: "$0", costBreak: "Zero road trip expenses",
+  timeline: [
+    ["&mdash;", "No driving today &mdash; open family day, pack for Leg 2", ""]
+  ]
+}
+],
+[
+{
+  leg: "leg2", day: "Day 10", date: "Monday, Sep 28, 2026", title: "Denver, CO → Rocky Mountain NP → Scottsbluff, NE", img: IMAGES.rmnp,
+  drive: "4h 30m", dist: "230 mi", dep: "8:30 AM (timed-entry permit booked for this slot)", sunset: "6:43 PM",
+  scenic: "Trail Ridge Road (highest continuous paved highway in N. America), Continental Divide, Chimney Rock (brief roadside stop only)",
+  lunch: "Packed trail lunch in RMNP",
+  fuel: "Estes Park, CO", grocery: "Cheyenne, WY (quick stop) or gas-station grocery in Scottsbluff",
+  am: "Sky Pond hike at Glacier Gorge (full 9.4 mi trail kept), then Trail Ridge Road across the park",
+  pm: "Long drive into Western Nebraska — arrival after dark tonight, only night of the trip this happens",
+  lodging: "Robidoux RV Park / Riverside Campground $25/night &mdash; or Hampton Inn &amp; Suites Scottsbluff ~$130/night",
+  cost: "$100", costBreak: "Fuel $40 &middot; Food $35 &middot; Camping $25",
+  park: {
+    name: "Rocky Mountain National Park", hike: "Sky Pond Trail (via Glacier Gorge Trailhead)",
+    dist: "9.4 mi RT", gain: "1,780 ft", time: "4.5–6 hrs", diff: "Challenging",
+    why: "Passes Alberta Falls, Loch Vale, Timberline Falls scramble before a sheer alpine cirque flanked by Sharkstooth peak.",
+    best: "8AM wake keeps the full hike, but pushes Scottsbluff arrival past sunset — drive the last stretch rested, headlights on", permit: "Timed Entry Permit+ required May–Oct via Recreation.gov", total: "4.5–6 hrs"
+  },
+  timeline: [
+    ["8:00 AM", "Wake in Denver, load car", ""],
+    ["8:30 AM", "Depart Denver", ""],
+    ["10:00 AM", "Arrive Glacier Gorge Trailhead (timed entry)", ""],
+    ["10:15 AM", "Start Sky Pond Trail hike (9.4 mi RT)", "hike"],
+    ["3:30 PM", "Finish hike, packed trail lunch at trailhead", ""],
+    ["4:00 PM", "Drive Trail Ridge Road across the Continental Divide (no extended stops)", ""],
+    ["5:15 PM", "Depart RMNP via Estes Park, fuel stop", ""],
+    ["6:43 PM", "Sunset en route — continue driving with headlights", ""],
+    ["8:15 PM", "Arrive Scottsbluff after dark, check in / set up camp with headlamps", "arrive"],
+    ["8:45 PM", "Late dinner", ""],
+    ["9:30 PM", "Chimney Rock &amp; Scotts Bluff Monument — save for sunrise tomorrow before departing", ""]
+  ]
+},
+{
+  leg: "leg2", day: "Day 11", date: "Tuesday, Sep 29, 2026", title: "Scottsbluff, NE → Badlands NP, SD", img: IMAGES.badlands,
+  drive: "3h 45m", dist: "210 mi", dep: "8:30 AM", sunset: "6:33 PM",
+  scenic: "Scotts Bluff National Monument (morning stop, moved from last night), Agate Fossil Beds, Oglala National Grassland, Badlands Loop Road (SD-240)",
+  lunch: "Wall Drug Store, Wall SD (hot beef sandwich &amp; 5-cent coffee)",
+  fuel: "Wall, SD", grocery: "Wall Food Center",
+  am: "Quick Scotts Bluff &amp; Chimney Rock stop, then drive to Badlands via Agate Fossil Beds, check into camp, hike Notch Trail",
+  pm: "Sunset overlooks (Pinnacles), stargazing at Cedar Pass",
+  lodging: "Cedar Pass Campground (in-park) $23/night &mdash; or Cedar Pass Lodge ~$180/night / Best Western Plains Motel $120/night",
+  cost: "$95", costBreak: "Fuel $35 &middot; Food $37 &middot; Camping $23",
+  park: {
+    name: "Badlands National Park", hike: "Notch Trail",
+    dist: "1.5 mi RT", gain: "180 ft", time: "1–1.5 hrs", diff: "Moderate",
+    why: "Fun, varied terrain with a log ladder climb and narrow ledge walk to an elevated view over White River Valley.",
+    best: "Late afternoon (avoid mid-day heat)", permit: "None", total: "1–1.5 hrs"
+  },
+  timeline: [
+    ["8:00 AM", "Wake, breakfast, break camp", ""],
+    ["8:15 AM", "Scotts Bluff National Monument &amp; Chimney Rock quick stop (moved from last night)", ""],
+    ["8:30 AM", "Depart Scottsbluff", ""],
+    ["9:30 AM", "Agate Fossil Beds National Monument stop", ""],
+    ["11:00 AM", "Oglala National Grassland scenic drive", ""],
+    ["12:15 PM", "Fuel stop, Wall, SD", ""],
+    ["12:45 PM", "Lunch — Wall Drug Store", ""],
+    ["1:45 PM", "Grocery stop — Wall Food Center", ""],
+    ["2:15 PM", "Arrive Badlands NP, set up camp at Cedar Pass", "arrive"],
+    ["3:00 PM", "Badlands Loop Road (SD-240) scenic drive", ""],
+    ["4:15 PM", "Hike Notch Trail (1.5 mi RT, ~1–1.5 hrs)", "hike"],
+    ["5:45 PM", "Pinnacles Overlook sunset viewing drive", ""],
+    ["6:15 PM", "Dinner at camp", ""],
+    ["6:33 PM", "Sunset — stargazing at Cedar Pass"]
+  ]
+},
+{
+  leg: "leg2", day: "Day 12", date: "Wednesday, Sep 30, 2026", title: "Badlands NP, SD → Sioux Falls, SD", img: IMAGES.siouxfalls,
+  drive: "4h 15m", dist: "280 mi", dep: "8:30 AM", sunset: "7:11 PM",
+  scenic: "Minuteman Missile National Historic Site, Chamberlain Overlook (Missouri River &amp; Dignity Statue)",
+  lunch: "Al's Oasis, Oacoma, SD",
+  fuel: "Mitchell, SD (Corn Palace photo stop)", grocery: "Hy-Vee, Sioux Falls, SD",
+  am: "Drive east across South Dakota with river overlook stops",
+  pm: "Walk Falls Park, dinner and local brewery downtown",
+  lodging: "Country Inn &amp; Suites by Radisson ~$120/night &mdash; or Hotel On Phillips ~$175/night",
+  cost: "$235", costBreak: "Fuel $45 &middot; Food $65 &middot; Hotel $125",
+  timeline: [
+    ["8:00 AM", "Wake, breakfast, break camp", ""],
+    ["8:30 AM", "Depart Badlands", ""],
+    ["9:45 AM", "Minuteman Missile National Historic Site", ""],
+    ["11:30 AM", "Lunch — Al's Oasis, Oacoma, SD", ""],
+    ["12:15 PM", "Chamberlain Overlook (Missouri River &amp; Dignity Statue)", ""],
+    ["1:45 PM", "Fuel + photo stop — Corn Palace, Mitchell, SD", ""],
+    ["3:45 PM", "Grocery stop — Hy-Vee, Sioux Falls", ""],
+    ["4:15 PM", "Arrive Sioux Falls, check into hotel", "arrive"],
+    ["5:00 PM", "Walk the pink Sioux quartzite paths at Falls Park", ""],
+    ["6:30 PM", "Dinner and local brewery downtown", ""],
+    ["7:11 PM", "Sunset downtown"]
+  ]
+},
+{
+  leg: "leg2", day: "Day 13", date: "Thursday, Oct 1, 2026", title: "Sioux Falls, SD → Indiana Dunes NP, IN", img: IMAGES.dunes,
+  drive: "5h 00m", dist: "330 mi", dep: "8:30 AM", sunset: "6:31 PM",
+  scenic: "Mississippi River crossing at Dubuque, IA / Galena, IL (viewed from the road, no extended stop)",
+  lunch: "Vinny Vanucchi's or local cafe, historic Galena, IL",
+  fuel: "Dubuque, IA &amp; Joliet, IL", grocery: "Jewel-Osco, Chesterton, IN",
+  am: "Longest driving day of Leg 2 — quick lunch stop only, no extended sightseeing to protect hike time",
+  pm: "Set up camp, hike Cowles Bog / Dune Successions Trail, sunset on Lake Michigan",
+  lodging: "Dunewood Campground (in-park) $26/night &mdash; or Hilton Garden Inn Chesterton ~$140/night / Best Western Indian Oak ~$110/night",
+  cost: "$140", costBreak: "Fuel $60 &middot; Food $50 &middot; Camping $30",
+  park: {
+    name: "Indiana Dunes National Park", hike: "Dune Successions Trail / Cowles Bog Trail",
+    dist: "4.7 mi (Cowles Bog) or 1.0 mi (Dune Successions)", gain: "200 ft", time: "2.5 hrs", diff: "Moderate",
+    why: "Black oak savannas, marshes, and sand dunes straight to a quiet stretch of Lake Michigan beach.",
+    best: "Right after arrival — tight margin before sunset today, no time to linger before starting", permit: "Standard park pass", total: "2.5 hrs"
+  },
+  timeline: [
+    ["8:00 AM", "Wake, breakfast, break camp", ""],
+    ["8:30 AM", "Depart Sioux Falls", ""],
+    ["12:00 PM", "Mississippi River crossing, Dubuque, IA (drive-through, no stop)", ""],
+    ["12:15 PM", "Lunch — historic Galena, IL (Vinny Vanucchi's)", ""],
+    ["1:00 PM", "Fuel stop, Joliet, IL", ""],
+    ["2:30 PM", "Grocery stop — Jewel-Osco, Chesterton, IN", ""],
+    ["2:45 PM", "Arrive Indiana Dunes, quick camp setup at Dunewood", "arrive"],
+    ["3:15 PM", "Hike Dune Successions / Cowles Bog Trail (~2.5 hrs)", "hike"],
+    ["5:45 PM", "West Beach / Mount Baldy walk", ""],
+    ["6:31 PM", "Sunset on Lake Michigan toward Chicago skyline"]
+  ]
+},
+{
+  leg: "leg2", day: "Day 14", date: "Friday, Oct 2, 2026", title: "Indiana Dunes, IN → Cuyahoga Valley NP, OH → Peninsula, OH", img: IMAGES.cuyahoga,
+  drive: "4h 30m", dist: "280 mi", dep: "8:30 AM", sunset: "7:08 PM",
+  scenic: "Northern Ohio countryside, Towpath Trail vistas",
+  lunch: "Fisher's Cafe &amp; Pub, Peninsula, OH",
+  fuel: "Toledo, OH", grocery: "Giant Eagle, Cuyahoga Falls, OH",
+  am: "Drive to Cuyahoga Valley via Toledo",
+  pm: "Hike the Ledges Trail, visit Brandywine Falls, relaxed evening in Peninsula village",
+  lodging: "Inn at Brandywine Falls ~$190/night &mdash; or Courtyard by Marriott Akron Fairlawn ~$130/night",
+  cost: "$230", costBreak: "Fuel $45 &middot; Food $55 &middot; Hotel $130",
+  park: {
+    name: "Cuyahoga Valley National Park", hike: "The Ledges Trail",
+    dist: "2.2 mi loop", gain: "205 ft", time: "1–1.5 hrs", diff: "Easy",
+    why: "Winds through towering moss-covered Ritchie Ledges sandstone cliffs and dense hemlock forests.",
+    best: "Late afternoon; end at Ledges Overlook for sunset", permit: "None (free entry park)", total: "1–1.5 hrs"
+  },
+  timeline: [
+    ["8:00 AM", "Wake, breakfast, break camp", ""],
+    ["8:30 AM", "Depart Indiana Dunes", ""],
+    ["11:30 AM", "Fuel stop, Toledo, OH", ""],
+    ["1:00 PM", "Lunch — Fisher's Cafe &amp; Pub, Peninsula, OH", ""],
+    ["2:00 PM", "Grocery stop — Giant Eagle, Cuyahoga Falls", ""],
+    ["2:30 PM", "Arrive Cuyahoga Valley, check into lodging", "arrive"],
+    ["3:15 PM", "Towpath Trail scenic drive/walk", ""],
+    ["4:00 PM", "Hike The Ledges Trail (2.2 mi loop, ~1–1.5 hrs)", "hike"],
+    ["5:30 PM", "Visit Brandywine Falls", ""],
+    ["6:30 PM", "Relaxed evening in Peninsula village", ""],
+    ["7:08 PM", "Sunset at Ledges Overlook"]
+  ]
+},
+{
+  leg: "leg2", day: "Day 15", date: "Saturday, Oct 3, 2026", title: "Peninsula, OH → Queens, NY", img: IMAGES.queens,
+  drive: "7h 00m", dist: "460 mi", dep: "8:30 AM", sunset: "6:35 PM",
+  scenic: "Delaware Water Gap National Recreation Area (brief stop), I-80 through the Pocono Mountains",
+  lunch: "Barley Creek Brewing Company, Tannersville, PA",
+  fuel: "Stroudsburg, PA", grocery: "&mdash;",
+  am: "Longest drive of the trip — 8AM wake still works, but keep stops short to land before dark",
+  pm: "Quick rest break at Delaware Water Gap, arrive Queens before sunset",
+  lodging: "Final Destination", cost: "$150", costBreak: "Fuel $70 &middot; Food $80",
+  timeline: [
+    ["8:00 AM", "Wake, breakfast, check out", ""],
+    ["8:30 AM", "Depart Peninsula, OH", ""],
+    ["12:30 PM", "Fuel stop, Stroudsburg, PA", ""],
+    ["12:45 PM", "Delaware Water Gap NRA quick overlook stop", ""],
+    ["1:15 PM", "Lunch — Barley Creek Brewing Company, Tannersville, PA", ""],
+    ["2:00 PM", "Continue on I-80 through the Pocono Mountains", ""],
+    ["4:20 PM", "Cross George Washington Bridge / RFK Bridge into Queens", ""],
+    ["4:50 PM", "Arrive Queens, NY — trip complete", "arrive"],
+    ["6:35 PM", "Sunset — settle in"]
+  ]
+}
+]
+];
+
+const legLabels = { leg1: "Leg 1 &middot; West Coast &amp; Northern Rockies to Denver", rest: "Denver Rest Stop &middot; Family Time", leg2: "Leg 2 &middot; Central Plains, Great Lakes &amp; Appalachia to Queens" };
+
+const legsEl = document.getElementById("legs");
+const summaryBody = document.querySelector("#summaryTable tbody");
+
+function diffClass(d) {
+  if (!d) return "";
+  const l = d.toLowerCase();
+  if (l.includes("challeng")) return "diff-challenging";
+  if (l.includes("easy")) return "diff-easy";
+  return "diff-moderate";
+}
+
+DAYS.forEach((group) => {
+  const legKey = group[0].leg;
+  const header = document.createElement("div");
+  header.className = "leg-header " + legKey;
+  header.innerHTML = `<span class="tag">${legLabels[legKey]}</span>`;
+  legsEl.appendChild(header);
+
+  group.forEach((d) => {
+    const card = document.createElement("div");
+    card.className = "day-card" + (d.leg === "rest" ? " rest-card" : "");
+    card.innerHTML = `
+      <div class="day-banner">
+        ${d.leg !== "rest" ? `<img src="${d.img}" alt="${d.title}" loading="lazy" onerror="this.remove()">` : ""}
+        <div class="day-banner-content">
+          <div class="day-num">${d.day} &middot; ${d.date}</div>
+          <div class="day-title">${d.title}</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="quickstats">
+          <div class="qstat">&#128663; <b>${d.drive}</b>&nbsp;drive</div>
+          <div class="qstat">&#128205; <b>${d.dist}</b></div>
+          <div class="qstat">&#9201;&#65039; Depart <b>${d.dep}</b></div>
+          ${d.sunset ? `<div class="qstat">&#127749; Sunset <b>${d.sunset}</b></div>` : ""}
+        </div>
+        <div class="section-grid">
+          <div class="info-block"><h4>&#127749; Scenic Stops</h4><p>${d.scenic}</p></div>
+          <div class="info-block"><h4>&#127869;&#65039; Lunch</h4><p>${d.lunch}</p></div>
+          <div class="info-block"><h4>&#9981; Fuel Stop</h4><p>${d.fuel}</p></div>
+          <div class="info-block"><h4>&#128722; Grocery</h4><p>${d.grocery}</p></div>
+          <div class="info-block"><h4>&#9728;&#65039; Daytime</h4><p>${d.am}</p></div>
+          <div class="info-block"><h4>&#127769; Evening</h4><p>${d.pm}</p></div>
+          <div class="info-block lodging" style="grid-column: 1 / -1;"><h4>&#127968; Lodging</h4><p>${d.lodging}</p></div>
+        </div>
+        ${d.timeline ? `
+        <div class="timeline">
+          <h4>&#9201;&#65039; Hour-by-Hour Timetable</h4>
+          ${d.timeline.map(([time, desc, type]) => `<div class="timeline-row ${type}"><div class="timeline-time">${time}</div><div class="timeline-desc">${desc}</div></div>`).join("")}
+          ${d.sunset ? `<div class="sunset-note">&#127749; Sunset today: <b>${d.sunset}</b> &mdash; all arrivals scheduled with daylight buffer.</div>` : ""}
+        </div>` : ""}
+        ${d.park ? `
+        <div class="park-focus">
+          <h4>&#127961;&#65039; National Park Focus: ${d.park.name}</h4>
+          <div class="park-facts">
+            <span><b>Hike:</b> ${d.park.hike}</span>
+            <span><b>Distance:</b> ${d.park.dist}</span>
+            <span><b>Gain:</b> ${d.park.gain}</span>
+            <span><b>Time:</b> ${d.park.time}</span>
+            <span class="difficulty ${diffClass(d.park.diff)}">${d.park.diff}</span>
+          </div>
+          <p style="margin:8px 0 4px; color: var(--text-secondary); font-size:0.88rem;"><b style="color:var(--text-primary);">Why it's worth it:</b> ${d.park.why}</p>
+          <p style="margin:4px 0; color: var(--text-secondary); font-size:0.88rem;"><b style="color:var(--text-primary);">Best time:</b> ${d.park.best}</p>
+          <p style="margin:4px 0; color: var(--text-secondary); font-size:0.88rem;"><b style="color:var(--text-primary);">Permits:</b> ${d.park.permit} &middot; <b style="color:var(--text-primary);">Time needed:</b> ${d.park.total}</p>
+        </div>` : ""}
+        <div class="cost-pill">&#128176; Est. Daily Cost: ${d.cost}<span style="font-weight:400; font-size:0.8rem; opacity:0.85;"> (${d.costBreak})</span></div>
+      </div>
+    `;
+    legsEl.appendChild(card);
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${d.day.replace("Day ", "")}</td><td>${d.title}</td><td>${d.drive}</td><td>${d.dist}</td><td>${d.park ? d.park.hike : (d.leg === "rest" ? "Family Time" : "—")}</td><td>${d.lodging.split(" &mdash; ")[0].split(" (")[0]}</td><td>${d.cost}</td>`;
+    summaryBody.appendChild(tr);
+  });
+});
+
+// ---- Cost chart data ----
+const costCategories = [
+  { label: "Fuel", value: 560, color: "var(--series-1)" },
+  { label: "Hotels", value: 735, color: "var(--series-2)" },
+  { label: "Camping", value: 123, color: "var(--series-3)" },
+  { label: "Food & Supplies", value: 600, color: "var(--series-4)" },
+  { label: "Park Fees (pass)", value: 80, color: "var(--series-6)" }
+];
+const total = costCategories.reduce((s, c) => s + c.value, 0);
+
+const barRows = document.getElementById("barRows");
+costCategories.forEach((c) => {
+  const pct = Math.round((c.value / total) * 100);
+  const row = document.createElement("div");
+  row.className = "bar-row";
+  row.innerHTML = `<div class="bar-label">${c.label}</div><div class="bar-track"><div class="bar-fill" style="--w:${pct}%; background:${c.color};"><span>$${c.value}</span></div></div>`;
+  barRows.appendChild(row);
+});
+
+// Pie chart via conic-gradient
+const pieEl = document.getElementById("pieEl");
+const pieLegend = document.getElementById("pieLegend");
+let acc = 0;
+const stops = costCategories.map((c) => {
+  const start = acc;
+  acc += (c.value / total) * 360;
+  return `${c.color} ${start}deg ${acc}deg`;
+});
+const pieGradient = `conic-gradient(${stops.join(", ")})`;
+pieEl.dataset.gradient = pieGradient;
+costCategories.forEach((c) => {
+  const li = document.createElement("div");
+  li.className = "legend-item";
+  li.innerHTML = `<span class="legend-swatch" style="background:${c.color};"></span> ${c.label} &mdash; $${c.value} (${Math.round((c.value/total)*100)}%)`;
+  pieLegend.appendChild(li);
+});
+
+// Fee list
+const fees = [
+  ["Crater Lake", 30], ["Grand Teton", 35], ["Yellowstone", 35],
+  ["Rocky Mountain", 30], ["Badlands", 30], ["Indiana Dunes", 25], ["Cuyahoga Valley", "Free"]
+];
+const feeList = document.getElementById("feeList");
+fees.forEach(([name, fee]) => {
+  const li = document.createElement("li");
+  li.innerHTML = `<span>${name}</span><b>${typeof fee === "number" ? "$" + fee : fee}</b>`;
+  feeList.appendChild(li);
+});
+const totalLi = document.createElement("li");
+totalLi.className = "total";
+totalLi.innerHTML = `<span>Total Individual Entry Fees</span><b>$185</b>`;
+feeList.appendChild(totalLi);
+
+// ---- Scroll reveal ----
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      if (entry.target.id === "pieChart") {
+        pieEl.style.background = pieEl.dataset.gradient;
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".day-card, .reveal, .chart-card").forEach((el) => observer.observe(el));
+</script>
+</body>
+</html>
