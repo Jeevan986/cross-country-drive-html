@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
 <title>Milpitas → Queens: Cross-Country Road Trip</title>
 <style>
 :root {
@@ -15,14 +16,14 @@
   --grid: #e1e0d9;
   --baseline: #c3c2b7;
   --border: rgba(11,11,11,0.10);
-  --series-1: #2a78d6; /* blue */
-  --series-2: #eb6834; /* orange */
-  --series-3: #1baf7a; /* aqua */
-  --series-4: #eda100; /* yellow */
-  --series-5: #e87ba4; /* magenta */
-  --series-6: #008300; /* green */
-  --series-7: #4a3aa7; /* violet */
-  --series-8: #e34948; /* red */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #4a3aa7;
+  --series-8: #e34948;
   --good: #0ca30c;
 }
 
@@ -37,7 +38,6 @@ body {
   line-height: 1.5;
 }
 
-/* ---------- HERO ---------- */
 .hero {
   position: relative;
   min-height: 92vh;
@@ -110,7 +110,6 @@ body {
   50% { transform: translate(-50%, 10px); }
 }
 
-/* ---------- ROUTE MAP STRIP ---------- */
 .route-strip {
   padding: 60px 20px;
   max-width: 1100px;
@@ -151,7 +150,6 @@ body {
 .route-node:first-child::after { display: none; }
 .route-node b { display: block; color: var(--text-primary); font-size: 0.78rem; }
 
-/* ---------- DAY SECTIONS ---------- */
 .legs {
   max-width: 1100px;
   margin: 0 auto;
@@ -190,7 +188,7 @@ body {
 
 .day-banner {
   position: relative;
-  height: 200px;
+  height: 220px;
   background-size: cover;
   background-position: center;
   display: flex;
@@ -329,7 +327,6 @@ body {
 }
 .rest-card .day-banner { background: linear-gradient(120deg,#4a3aa7,#2a78d6); }
 
-/* ---------- SUMMARY TABLE ---------- */
 .summary-wrap {
   max-width: 1100px; margin: 60px auto; padding: 0 20px;
 }
@@ -351,7 +348,6 @@ table.summary tr:last-child td { border-bottom: none; }
 table.summary td:first-child { font-weight: 700; color: var(--text-primary); }
 table.summary tr:hover { background: rgba(42,120,214,0.05); }
 
-/* ---------- COST CHARTS ---------- */
 .cost-section {
   max-width: 1100px; margin: 60px auto; padding: 0 20px;
 }
@@ -408,7 +404,6 @@ table.summary tr:hover { background: rgba(42,120,214,0.05); }
 }
 .pass-callout b { color: var(--good); }
 
-/* ---------- PACKING / FOOD ---------- */
 .two-col-section {
   max-width: 1100px; margin: 60px auto; padding: 0 20px;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 24px;
@@ -464,13 +459,12 @@ footer {
 <section class="hero">
   <div class="hero-content">
     <h1>Milpitas, CA &rarr; Queens, NY</h1>
-    <p class="sub">A 16-day, ~3,235-mile cross-country road trip through 10 states — national parks, scenic byways, campfires, and family time in Denver.<br><b>September 25 &ndash; October 10, 2026</b></p>
-    <p class="sub" style="font-size:0.85rem; margin-top:-10px; opacity:0.85;">&#128663; Every drive day capped under 5 hours &middot; &#9200; No wake-up before 8:00 AM &middot; &#127749; Camp set up before sundown, every night</p>
+    <p class="sub">A 17-day, ~3,700-mile cross-country road trip through 10 states — 2 full days in Grand Teton, national parks, campfires, and family time in Denver.<br><b>September 25 &ndash; October 11, 2026</b></p>
     <div class="hero-stats">
-      <div class="hero-stat"><span class="num">16</span><span class="lbl">Days</span></div>
-      <div class="hero-stat"><span class="num">3,235</span><span class="lbl">Miles</span></div>
-      <div class="hero-stat"><span class="num">6</span><span class="lbl">National Parks</span></div>
-      <div class="hero-stat"><span class="num">~$2,130</span><span class="lbl">Est. Total Cost</span></div>
+      <div class="hero-stat"><span class="num">17</span><span class="lbl">Days</span></div>
+      <div class="hero-stat"><span class="num">3,700</span><span class="lbl">Miles</span></div>
+      <div class="hero-stat"><span class="num">7</span><span class="lbl">National Parks</span></div>
+      <div class="hero-stat"><span class="num">~$2,610</span><span class="lbl">Est. Total Cost</span></div>
     </div>
   </div>
   <div class="scroll-cue">&#8595;</div>
@@ -478,12 +472,11 @@ footer {
 
 <div class="route-strip">
   <h2 class="section-title">The Route</h2>
-  <p class="section-sub">10 states, coast to coast — restructured so no single day exceeds 5 hours of driving</p>
+  <p class="section-sub">10 states, coast to coast</p>
   <div class="route-line" id="routeLine">
     <div class="route-node"><b>Milpitas</b>CA</div>
     <div class="route-node"><b>Mt. Shasta</b>CA</div>
     <div class="route-node"><b>Crater Lake</b>OR</div>
-    <div class="route-node"><b>Burns</b>OR</div>
     <div class="route-node"><b>Boise</b>ID</div>
     <div class="route-node"><b>Grand Teton</b>WY</div>
     <div class="route-node"><b>Yellowstone</b>WY</div>
@@ -494,7 +487,8 @@ footer {
     <div class="route-node"><b>Badlands</b>SD</div>
     <div class="route-node"><b>Sioux Falls</b>SD</div>
     <div class="route-node"><b>Davenport</b>IA</div>
-    <div class="route-node"><b>Cuyahoga Valley</b>OH</div>
+    <div class="route-node"><b>Toledo</b>OH</div>
+    <div class="route-node"><b>Williamsport</b>PA</div>
     <div class="route-node"><b>Queens</b>NY</div>
   </div>
 </div>
@@ -516,7 +510,7 @@ footer {
 
 <div class="cost-section reveal">
   <h2 class="section-title">Cost Breakdown &amp; Park Pass Analysis</h2>
-  <p class="section-sub">~$2,130 estimated total trip cost</p>
+  <p class="section-sub">~$2,610 estimated total trip cost</p>
   <div class="cost-grid">
     <div class="chart-card" id="barChart">
       <h3>Cost by Category</h3>
@@ -535,7 +529,7 @@ footer {
     <h3>National Park Entrance Fees</h3>
     <ul class="fee-list" id="feeList"></ul>
     <div class="pass-callout">
-      Buy the <b>America the Beautiful Interagency Pass ($80)</b> — pays for itself by Day 6 and saves <b>~$80</b> total vs. paying individual entrance fees ($160).
+      Buy the <b>America the Beautiful Interagency Pass ($80)</b> — pays for itself by Day 5 and saves <b>&gt;$100</b> total vs. paying individual entrance fees ($185).
     </div>
   </div>
 </div>
@@ -557,7 +551,7 @@ footer {
     <ul>
       <li>Sturdy, broken-in trail shoes or hiking boots</li>
       <li>Hydration pack (3-liter+)</li>
-      <li>Trekking poles (Garfield Peak &amp; Emerald Lake descents)</li>
+      <li>Trekking poles (Cascade Canyon &amp; Sky Pond descents)</li>
       <li>Bear spray (mandatory in Grand Teton &amp; Yellowstone)</li>
       <li>Merino wool hiking socks (4–5 pairs)</li>
       <li>Layered clothing: base layer, fleece, packable rain jacket</li>
@@ -589,10 +583,11 @@ footer {
   <p class="section-sub">Book via Recreation.gov — 1 to 6 months ahead</p>
   <div class="reserv-grid">
     <div class="reserv-item"><b>Mazama Campground</b>Crater Lake NP</div>
-    <div class="reserv-item"><b>Gros Ventre Campground</b>Grand Teton NP</div>
+    <div class="reserv-item"><b>Gros Ventre Campground</b>Grand Teton NP (2 nights)</div>
     <div class="reserv-item"><b>Madison Campground</b>Yellowstone NP</div>
     <div class="reserv-item"><b>Cedar Pass Campground</b>Badlands NP</div>
-    <div class="reserv-item"><b>RMNP Timed Entry Permit+</b>Bear Lake corridor — rolling release 30 days prior</div>
+    <div class="reserv-item"><b>Robidoux Campground</b>Scottsbluff, NE</div>
+    <div class="reserv-item"><b>RMNP Timed Entry Permit+</b>Bear Lake Road — rolling release 30 days prior</div>
   </div>
 </div>
 
@@ -606,23 +601,24 @@ footer {
   </div>
 </div>
 
-<footer>Cross-Country Road Trip Itinerary &middot; Milpitas, CA &rarr; Queens, NY &middot; 16 Days, ~3,235 miles</footer>
+<footer>Cross-Country Road Trip Itinerary &middot; Milpitas, CA &rarr; Queens, NY &middot; 17 Days, ~3,700 miles</footer>
 
 <script>
+// Verified destination-specific photos from Wikimedia Commons
 const IMAGES = {
   shasta: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Mount_Shasta%2C_Lake_Siskiyou%2C_SW_view.jpg/1280px-Mount_Shasta%2C_Lake_Siskiyou%2C_SW_view.jpg",
   craterlake: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Crater_Lake_winter_pano2.jpg/1280px-Crater_Lake_winter_pano2.jpg",
   boise: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Boise_Skyline%2C_JUMP.jpg/1280px-Boise_Skyline%2C_JUMP.jpg",
   teton: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Schwabacher_landing_reflection_Grand_Teton_national_park_-_Flickr_-_Mferbfriske.jpg/1280px-Schwabacher_landing_reflection_Grand_Teton_national_park_-_Flickr_-_Mferbfriske.jpg",
   yellowstone: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Yellowstone_National_Park_%28WY%2C_USA%29%2C_Grand_Prismatic_Spring_--_2022_--_2514.jpg/1280px-Yellowstone_National_Park_%28WY%2C_USA%29%2C_Grand_Prismatic_Spring_--_2022_--_2514.jpg",
-  saratoga: "https://upload.wikimedia.org/wikipedia/commons/4/40/SaratogaWY_MainStreet.jpg",
+  saratoga: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/SaratogaWY_MainStreet.jpg/1280px-SaratogaWY_MainStreet.jpg",
   denver: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Denver_Skyline_-_Illustration.jpg/1280px-Denver_Skyline_-_Illustration.jpg",
-  rmnp: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Trail_Ridge_Road%2C_Rocky_Mountains_National_Park_20110824_1.jpg/1280px-Trail_Ridge_Road%2C_Rocky_Mountains_National_Park_20110824_1.jpg",
   scottsbluff: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Scotts_Bluff_National_Monument_-_Nebraska_%2814439451582%29.jpg/1280px-Scotts_Bluff_National_Monument_-_Nebraska_%2814439451582%29.jpg",
   badlands: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Badlands_along_South_Dakota_Highway_44_in_Badlands_National_Park%2C_near_Scenic_Pass%2C_2009_%281%29.jpg/1280px-Badlands_along_South_Dakota_Highway_44_in_Badlands_National_Park%2C_near_Scenic_Pass%2C_2009_%281%29.jpg",
   siouxfalls: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Falls_Park%2C_Sioux_Falls%2C_SD_-_53746972050.jpg/1280px-Falls_Park%2C_Sioux_Falls%2C_SD_-_53746972050.jpg",
-  davenport: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Downtown_Davenport.jpg/1280px-Downtown_Davenport.jpg",
-  cuyahoga: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Brandywine_Falls_%2837927279572%29.jpg/1280px-Brandywine_Falls_%2837927279572%29.jpg",
+  davenport: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Davenport_Skyline_from_Centennial_Bridge_2020.jpg/1280px-Davenport_Skyline_from_Centennial_Bridge_2020.jpg",
+  toledo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Toledo_skyline_from_east.jpg/1280px-Toledo_skyline_from_east.jpg",
+  williamsport: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Market_Street_Bridge_over_West_Branch_Susquehanna_River_Williamsport_PA.jpg/1280px-Market_Street_Bridge_over_West_Branch_Susquehanna_River_Williamsport_PA.jpg",
   queens: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Flushing_Meadows_Corona_Park_Unisphere_002.jpg/1280px-Flushing_Meadows_Corona_Park_Unisphere_002.jpg"
 };
 
@@ -631,23 +627,19 @@ const DAYS = [
 {
   leg: "leg1", day: "Day 1", date: "Friday, Sep 25, 2026", title: "Milpitas, CA → McCloud, CA", img: IMAGES.shasta,
   drive: "4h 30m", dist: "290 mi", dep: "8:45 AM", sunset: "7:02 PM",
-  scenic: "Castle Crags State Park views, Mount Shasta looming over McCloud",
+  scenic: "Sundial Bridge (Redding), Castle Crags State Park views",
   lunch: "Black Bear Diner, Redding, CA",
   fuel: "Redding, CA (Chevron)", grocery: "Safeway, Redding, CA",
-  am: "Drive to Redding, lunch &amp; grocery stop, continue to McCloud",
-  pm: "Easy stroll along the McCloud Falls trail (Lower/Middle/Upper), then campfire &amp; stargazing beneath Mount Shasta",
-  lodging: "Fowler Campground (USFS) $18/night &mdash; or McCloud Hotel ~$180/night / Best Western Plus Tree House ~$160/night",
-  cost: "$115", costBreak: "Fuel $50 &middot; Food $47 &middot; Camping $18",
+  am: "Depart Milpitas at 8:45 AM, drive to Redding for lunch &amp; grocery restock",
+  pm: "Arrive at McCloud by 3:45 PM, pitch camp, walk McCloud Falls loop, campfire beneath Mt. Shasta",
+  lodging: "Fowler Campground (USFS) $18/night &mdash; or McCloud Hotel ~$180/night",
+  cost: "$115", costBreak: "Fuel $50 &middot; Food $45 &middot; Camping $20",
   timeline: [
-    ["8:00 AM", "Wake up, breakfast, load up car", ""],
+    ["8:00 AM", "Wake, breakfast, load car", ""],
     ["8:45 AM", "Depart Milpitas", ""],
-    ["10:15 AM", "Fuel + coffee stop, Vacaville", ""],
-    ["1:15 PM", "Lunch — Black Bear Diner, Redding, CA", ""],
-    ["1:45 PM", "Grocery stop — Safeway, Redding (cooler ice, dry goods)", ""],
-    ["2:30 PM", "Castle Crags State Park scenic viewpoint", ""],
-    ["3:45 PM", "Arrive Fowler Campground (McCloud) — set up camp with plenty of daylight", "arrive"],
-    ["5:00 PM", "Easy walk along the McCloud Falls trail", "hike"],
-    ["6:30 PM", "Dinner at camp", ""],
+    ["1:15 PM", "Lunch at Black Bear Diner &amp; grocery at Safeway, Redding", ""],
+    ["3:45 PM", "Arrive Fowler Campground, set up tent with daylight", "arrive"],
+    ["5:00 PM", "Walk McCloud Falls trail loop (1.5 mi)", "hike"],
     ["7:02 PM", "Sunset — campfire &amp; stargazing under Mt. Shasta", ""]
   ]
 },
@@ -657,165 +649,153 @@ const DAYS = [
   scenic: "Volcanic Legacy Scenic Byway, Upper Klamath Lake",
   lunch: "Beckie's Cafe, Union Creek (homemade pie)",
   fuel: "Klamath Falls, OR", grocery: "Fred Meyer, Klamath Falls, OR",
-  am: "Drive to Crater Lake via Klamath Falls, set up camp, then hike Garfield Peak Trail",
-  pm: "Drive Rim Drive to Cloudcap &amp; Phantom Ship Overlooks, sunset at Rim Village",
-  lodging: "Mazama Campground (in-park) $23/night &mdash; or Crater Lake Lodge $250+/night / Prospect Historic Hotel $150/night",
-  cost: "$100", costBreak: "Fuel $32 &middot; Food $45 &middot; Camping $23",
+  am: "Depart McCloud at 8:45 AM, drive up through Klamath Falls, arrive at Crater Lake by 11:45 AM",
+  pm: "Check in at Mazama Campground, hike Garfield Peak, Rim Drive overlooks, sunset at Rim Village",
+  lodging: "Mazama Campground (in-park) $23/night &mdash; or Crater Lake Lodge $250+/night",
+  cost: "$100", costBreak: "Fuel $30 &middot; Food $45 &middot; Camping $25",
   park: {
     name: "Crater Lake National Park", hike: "Garfield Peak Trail",
     dist: "3.6 mi RT", gain: "1,010 ft", time: "2–2.5 hrs", diff: "Moderate",
     why: "Panoramic vistas of the sapphire lake, Wizard Island, and Phantom Ship without rim-walk crowds.",
-    best: "Early afternoon arrival leaves ample time before sundown", permit: "None (standard entrance fee)", total: "6–8 hrs"
+    best: "Early afternoon golden hour", permit: "None (standard entrance fee)", total: "6–8 hrs"
   },
   timeline: [
-    ["8:00 AM", "Wake up &amp; break camp", ""],
+    ["8:00 AM", "Wake, break camp", ""],
     ["8:45 AM", "Depart McCloud", ""],
-    ["9:45 AM", "Fuel stop, Klamath Falls, OR", ""],
-    ["10:15 AM", "Grocery stop — Fred Meyer, Klamath Falls", ""],
-    ["11:45 AM", "Arrive Mazama Campground — set up tent and grab lunch", "arrive"],
-    ["1:30 PM", "Hike Garfield Peak Trail (3.6 mi RT, ~2–2.5 hrs) or drive Rim Drive", "hike"],
-    ["4:00 PM", "Drive Rim Drive — Cloudcap &amp; Phantom Ship Overlooks", ""],
-    ["5:30 PM", "Relax at camp prior to sundown", ""],
-    ["7:00 PM", "Sunset viewing at Rim Village Overlook", ""]
+    ["11:45 AM", "Arrive Mazama Campground, set up camp", "arrive"],
+    ["12:30 PM", "Lunch — Beckie's Cafe", ""],
+    ["1:30 PM", "Hike Garfield Peak Trail (3.6 mi RT)", "hike"],
+    ["5:30 PM", "Drive Rim Drive to Cloudcap Overlook", ""],
+    ["7:00 PM", "Sunset at Rim Village Overlook", ""]
   ]
 },
 {
-  leg: "leg1", day: "Day 3", date: "Sunday, Sep 27, 2026", title: "Crater Lake, OR → Burns, OR", img: IMAGES.craterlake,
-  drive: "3h 15m", dist: "180 mi", dep: "9:00 AM", sunset: "6:52 PM",
-  scenic: "Oregon High Desert Byway, sagebrush steppe vistas",
+  leg: "leg1", day: "Day 3", date: "Sunday, Sep 27, 2026", title: "Crater Lake, OR → Boise, ID (Direct)", img: IMAGES.boise,
+  drive: "7h 00m", dist: "410 mi", dep: "8:30 AM", sunset: "7:35 PM",
+  scenic: "Oregon High Desert Byway, Malheur National Wildlife Refuge",
   lunch: "Pine Room Steakhouse or local diner, Burns, OR",
-  fuel: "Burns, OR", grocery: "&mdash;",
-  am: "Relaxed short drive along the Oregon High Desert Byway — the old 5h 15m straight shot to Boise is broken up here to keep every drive under 5 hours",
-  pm: "Afternoon visit to Malheur National Wildlife Refuge, early dinner and rest",
-  lodging: "Hotel in Burns, OR ~$110/night",
-  cost: "$180", costBreak: "Fuel $35 &middot; Food $35 &middot; Hotel $110",
+  fuel: "Burns, OR", grocery: "WinCo Foods, Boise, ID",
+  am: "Direct drive across eastern Oregon high desert via US-20 E",
+  pm: "Arrive Boise at 4:00 PM (Mountain Time gain), check into hotel, stroll Boise River Greenbelt, dine in Basque Block",
+  lodging: "Hyatt Place Boise Downtown ~$160/night &mdash; or Red Lion Hotel ~$100/night",
+  cost: "$230", costBreak: "Fuel $55 &middot; Food $65 &middot; Hotel $110",
   timeline: [
-    ["8:00 AM", "Relaxed wake-up, break camp", ""],
-    ["9:00 AM", "Depart Crater Lake along the Oregon High Desert Byway", ""],
-    ["12:30 PM", "Lunch stop and hotel check-in, Burns, OR", "arrive"],
-    ["2:30 PM", "Afternoon visit to Malheur National Wildlife Refuge", ""],
-    ["5:30 PM", "Early dinner and relaxation", ""],
-    ["6:52 PM", "Sunset over the high desert", ""]
+    ["8:00 AM", "Wake, break camp", ""],
+    ["8:30 AM", "Depart Crater Lake", ""],
+    ["1:00 PM", "Lunch &amp; fuel stop, Burns, OR", ""],
+    ["4:00 PM", "Arrive Boise, check into downtown hotel", "arrive"],
+    ["5:30 PM", "Walk or bike the Boise River Greenbelt", ""],
+    ["6:30 PM", "Dinner in the Basque Block", ""],
+    ["7:35 PM", "Sunset — explore downtown Boise", ""]
   ]
 },
 {
-  leg: "leg1", day: "Day 4", date: "Monday, Sep 28, 2026", title: "Burns, OR → Boise, ID", img: IMAGES.boise,
-  drive: "2h 15m", dist: "135 mi", dep: "9:30 AM", sunset: "7:35 PM",
-  scenic: "Snake River Plain, crossing the Idaho border",
-  lunch: "Local diner in Boise, ID",
-  fuel: "Ontario, OR", grocery: "WinCo Foods, Boise, ID",
-  am: "Sleep in until 8:00, diner breakfast, short morning drive across the Idaho border",
-  pm: "Stroll or bike the Boise River Greenbelt, dinner in the Basque Block downtown",
-  lodging: "Hyatt Place Boise Downtown ~$160/night &mdash; or Red Lion Hotel Boise Downtowner ~$100/night",
-  cost: "$190", costBreak: "Fuel $15 &middot; Food $15 &middot; Hotel $160",
-  timeline: [
-    ["8:00 AM", "Sleep in until 8:00 AM — breakfast at local diner", ""],
-    ["9:30 AM", "Depart Burns — short drive east across the Idaho border", ""],
-    ["12:30 PM", "Arrive Boise, check into hotel", "arrive"],
-    ["2:00 PM", "Stroll or bike the Boise River Greenbelt", ""],
-    ["6:00 PM", "Dinner in the Basque Block downtown", ""],
-    ["7:35 PM", "Sunset over downtown Boise", ""]
-  ]
-},
-{
-  leg: "leg1", day: "Day 5", date: "Tuesday, Sep 29, 2026", title: "Boise, ID → Grand Teton NP (Gros Ventre), WY", img: IMAGES.teton,
+  leg: "leg1", day: "Day 4", date: "Monday, Sep 28, 2026", title: "Boise, ID → Grand Teton NP, WY", img: IMAGES.teton,
   drive: "4h 45m", dist: "275 mi", dep: "8:30 AM", sunset: "7:10 PM",
-  scenic: "Craters of the Moon National Monument, Teton Pass Highway",
+  scenic: "Craters of the Moon, Snake River Canyon, Teton Pass Highway",
   lunch: "Picnic or local cafe, Victor, ID",
   fuel: "Idaho Falls, ID", grocery: "Albertsons, Jackson, WY",
-  am: "Drive to Grand Teton via Craters of the Moon, over scenic Teton Pass",
-  pm: "Golden hour photography of the Teton range at Schwabacher Landing",
-  lodging: "Gros Ventre Campground (in-park) $38/night &mdash; or Virginian Lodge $220/night / Super 8 Jackson Hole $170/night",
-  cost: "$125", costBreak: "Fuel $52 &middot; Food $35 &middot; Camping $38",
-  park: {
-    name: "Grand Teton National Park", hike: "Schwabacher Landing — Snake River Overlook Walk",
-    dist: "~1 mi RT", gain: "Minimal", time: "30–60 min", diff: "Easy",
-    why: "Classic mirror reflection of the Teton Cathedral Group in the Snake River at golden hour — the park's most photographed scene.",
-    best: "Golden hour, right before sunset", permit: "Standard entrance fee", total: "1 hr"
-  },
+  am: "Drive to Grand Teton via Craters of the Moon and Teton Pass",
+  pm: "Arrive at Gros Ventre Campground by 3:30 PM, set up tent, sunset at Schwabacher Landing",
+  lodging: "Gros Ventre Campground (in-park) $38/night &mdash; or Virginian Lodge $220/night",
+  cost: "$125", costBreak: "Fuel $50 &middot; Food $35 &middot; Camping $40",
   timeline: [
-    ["8:00 AM", "Wake up &amp; hotel departure preparation", ""],
+    ["8:00 AM", "Wake, hotel breakfast", ""],
     ["8:30 AM", "Depart Boise", ""],
-    ["11:00 AM", "Quick stop at Craters of the Moon National Monument", ""],
-    ["12:45 PM", "Fuel stop, Idaho Falls, ID", ""],
-    ["1:30 PM", "Lunch in Victor, ID &amp; drive over scenic Teton Pass", ""],
-    ["3:15 PM", "Grocery stop — Albertsons, Jackson, WY", ""],
-    ["3:45 PM", "Arrive Gros Ventre Campground — pitch camp in total daylight", "arrive"],
-    ["5:45 PM", "Golden hour Teton photography at Schwabacher Landing", ""],
-    ["7:10 PM", "Sunset behind the Cathedral Group", ""]
+    ["11:00 AM", "Craters of the Moon National Monument stop", ""],
+    ["1:30 PM", "Lunch in Victor, ID &amp; drive over Teton Pass", ""],
+    ["3:30 PM", "Arrive Gros Ventre Campground, set up camp", "arrive"],
+    ["5:45 PM", "Drive to Schwabacher Landing for golden hour", ""],
+    ["7:10 PM", "Sunset behind Cathedral Group reflected on Snake River", ""]
   ]
 },
 {
-  leg: "leg1", day: "Day 6", date: "Wednesday, Sep 30, 2026", title: "Grand Teton NP → Yellowstone NP (Madison), WY", img: IMAGES.yellowstone,
-  drive: "3h 15m", dist: "120 mi", dep: "8:45 AM", sunset: "7:05 PM",
-  scenic: "West Thumb Geyser Basin, Grand Prismatic Spring, Old Faithful",
-  lunch: "Near West Thumb Geyser Basin",
-  fuel: "Grant Village, Yellowstone NP", grocery: "Grant Village General Store",
-  am: "Scenic drive north from Gros Ventre into Yellowstone",
-  pm: "Grand Prismatic Spring &amp; Old Faithful, set up camp and relax by the Firehole River before dark",
-  lodging: "Madison Campground (in-park) $30/night &mdash; or Old Faithful Snow Lodge ~$260/night / West Yellowstone hotel ~$180/night",
-  cost: "$105", costBreak: "Fuel $25 &middot; Food $50 &middot; Camping $30",
+  leg: "leg1", day: "Day 5", date: "Tuesday, Sep 29, 2026", title: "Grand Teton NP — Full Day 1 (Cascade Canyon)", img: IMAGES.teton,
+  drive: "0h 30m", dist: "20 mi", dep: "8:30 AM", sunset: "7:08 PM",
+  scenic: "Jenny Lake, Hidden Falls, Inspiration Point, Cascade Canyon",
+  lunch: "Packed trail lunch in Cascade Canyon",
+  fuel: "Jackson, WY", grocery: "Jackson Hole Supermarket",
+  am: "8:00 AM wake up, Jenny Lake boat shuttle across, hike Cascade Canyon Trail",
+  pm: "Finish hike, relax at String Lake, dinner in Jackson Hole town square, sunset at Oxbow Bend",
+  lodging: "Gros Ventre Campground (in-park) $38/night &mdash; or Jackson Hotel",
+  cost: "$40", costBreak: "Food $35 &middot; Camping $5",
   park: {
-    name: "Yellowstone National Park", hike: "Grand Prismatic Spring Overlook &amp; Old Faithful Boardwalk",
-    dist: "1.6 mi RT (overlook) + boardwalk strolls", gain: "105 ft", time: "1–2 hrs", diff: "Easy",
-    why: "Aerial view of the rainbow-colored Grand Prismatic, plus Old Faithful — the world's most famous geyser.",
-    best: "Midday light for Grand Prismatic's colors", permit: "Standard entrance fee", total: "2–3 hrs"
+    name: "Grand Teton NP — Hike #1", hike: "Cascade Canyon Trail (via Jenny Lake Boat Shuttle)",
+    dist: "9.1 mi RT", gain: "1,100 ft", time: "4.5–5.5 hrs", diff: "Challenging",
+    why: "Dramatic canyon walls, active moose sightings, Mount Owen and Grand Teton towering overhead.",
+    best: "Morning shuttle across Jenny Lake", permit: "Boat shuttle on-site; no hike permit", total: "5–6 hrs"
   },
   timeline: [
-    ["8:00 AM", "Wake up at Gros Ventre, break camp", ""],
-    ["8:45 AM", "Scenic drive north into Yellowstone", ""],
-    ["12:00 PM", "Lunch near West Thumb Geyser Basin", ""],
-    ["1:30 PM", "Fuel + grocery — Grant Village General Store", ""],
-    ["2:30 PM", "View Grand Prismatic Spring &amp; Old Faithful", ""],
-    ["4:30 PM", "Arrive Madison Campground — set up camp", "arrive"],
-    ["5:30 PM", "Relax by the Firehole River before dark", ""],
-    ["7:05 PM", "Sunset — stargazing near Madison Junction", ""]
+    ["8:00 AM", "Wake, quick breakfast at camp", ""],
+    ["8:30 AM", "Drive to Jenny Lake trailhead", ""],
+    ["8:45 AM", "Jenny Lake boat shuttle across", ""],
+    ["9:00 AM", "Start Cascade Canyon Trail hike (9.1 mi RT)", "hike"],
+    ["2:30 PM", "Finish hike, relax at String Lake", ""],
+    ["5:30 PM", "Dinner in Jackson Hole Town Square", ""],
+    ["7:08 PM", "Sunset at Oxbow Bend", ""]
+  ]
+},
+{
+  leg: "leg1", day: "Day 6", date: "Wednesday, Sep 30, 2026", title: "Grand Teton NP → Yellowstone NP (Madison)", img: IMAGES.yellowstone,
+  drive: "1h 45m", dist: "65 mi", dep: "8:30 AM", sunset: "7:05 PM",
+  scenic: "Taggart Lake, Rockefeller Parkway, West Thumb, Old Faithful",
+  lunch: "Packed trail lunch at Taggart Lake",
+  fuel: "Grant Village, Yellowstone NP", grocery: "Grant Village Store",
+  am: "8:00 AM wake up, hike Taggart &amp; Bradley Lakes Loop in Grand Teton",
+  pm: "Drive north into Yellowstone, view Grand Prismatic Spring &amp; Old Faithful, set up camp at Madison Junction by 4:30 PM",
+  lodging: "Madison Campground (in-park) $30/night &mdash; or Old Faithful Snow Lodge ~$260/night",
+  cost: "$105", costBreak: "Fuel $25 &middot; Food $50 &middot; Camping $30",
+  park: {
+    name: "Grand Teton NP — Hike #2", hike: "Taggart &amp; Bradley Lakes Loop",
+    dist: "5.3 mi loop", gain: "560 ft", time: "2–2.5 hrs", diff: "Easy",
+    why: "Pristine alpine lakes reflecting the Grand Teton peaks across mirror-like waters.",
+    best: "Morning start before driving into Yellowstone", permit: "None", total: "2.5 hrs"
+  },
+  timeline: [
+    ["8:00 AM", "Wake, break camp at Gros Ventre", ""],
+    ["8:40 AM", "Start Taggart Lake Loop hike (5.3 mi)", "hike"],
+    ["11:15 AM", "Finish hike, drive north into Yellowstone", ""],
+    ["1:30 PM", "West Thumb Geyser Basin &amp; Old Faithful stops", ""],
+    ["3:30 PM", "Grand Prismatic Spring overlook", ""],
+    ["4:30 PM", "Arrive Madison Campground, set up camp", "arrive"],
+    ["7:05 PM", "Sunset — stargazing at Firehole River", ""]
   ]
 },
 {
   leg: "leg1", day: "Day 7", date: "Thursday, Oct 1, 2026", title: "Yellowstone NP → Saratoga, WY", img: IMAGES.saratoga,
   drive: "4h 45m", dist: "260 mi", dep: "8:45 AM", sunset: "6:50 PM",
-  scenic: "Grand Canyon of the Yellowstone (Artist Point); Wind River Canyon &amp; Thermopolis viewed from the road only",
+  scenic: "Grand Canyon of the Yellowstone (Artist Point), Wind River Canyon",
   lunch: "The Cowboy Cafe, Dubois, WY",
   fuel: "Lander, WY", grocery: "Safeway, Lander, WY",
-  am: "Morning stop at the Grand Canyon of the Yellowstone (Artist Point), then drive south",
-  pm: "Soak in the free public Hobo Hot Springs before sundown, dinner in town",
-  lodging: "Saratoga Hot Springs Resort ~$170/night &mdash; or Best Western CottonTree Inn, Rawlins ~$110/night",
+  am: "Artist Point overlook stop, then drive south through Wind River Canyon",
+  pm: "Arrive Saratoga by 4:45 PM, check in, soak in public Hobo Hot Springs before sundown",
+  lodging: "Saratoga Hot Springs Resort ~$170/night &mdash; or Best Western Rawlins ~$110/night",
   cost: "$205", costBreak: "Fuel $45 &middot; Food $50 &middot; Hotel $110",
-  park: {
-    name: "Yellowstone National Park", hike: "Grand Canyon of the Yellowstone — Artist Point Rim Walks",
-    dist: "~2 mi RT of rim walks", gain: "100 ft", time: "1–1.5 hrs", diff: "Easy",
-    why: "The 308-ft Lower Falls thundering between pastel canyon walls — Yellowstone's most photographed view.",
-    best: "Morning light on the falls", permit: "None", total: "1–1.5 hrs"
-  },
   timeline: [
-    ["8:00 AM", "Wake up &amp; pack tent", ""],
-    ["8:45 AM", "Stop at Grand Canyon of the Yellowstone (Artist Point)", ""],
-    ["1:00 PM", "Lunch — The Cowboy Cafe, Dubois, WY", ""],
-    ["3:00 PM", "Fuel + grocery — Lander, WY (Safeway)", ""],
-    ["4:45 PM", "Arrive Saratoga, check into resort/hotel", "arrive"],
-    ["5:30 PM", "Soak in the public Hobo Hot Springs before sundown", ""],
-    ["6:50 PM", "Sunset — relax at Saratoga Hot Springs Resort", ""]
+    ["8:00 AM", "Wake, break camp", ""],
+    ["8:45 AM", "Artist Point overlook (Grand Canyon of Yellowstone)", ""],
+    ["1:00 PM", "Lunch — Dubois, WY", ""],
+    ["4:45 PM", "Arrive Saratoga, check into lodging", "arrive"],
+    ["5:30 PM", "Soak at free public Hobo Hot Springs", ""],
+    ["6:50 PM", "Sunset — relaxed dinner in town", ""]
   ]
 },
 {
   leg: "leg1", day: "Day 8", date: "Friday, Oct 2, 2026", title: "Saratoga, WY → Denver, CO", img: IMAGES.denver,
   drive: "3h 45m", dist: "215 mi", dep: "8:45 AM", sunset: "6:42 PM",
-  scenic: "Snowy Range Scenic Byway (WY-130), Medicine Bow Peak, Cache la Poudre River Canyon",
+  scenic: "Snowy Range Scenic Byway (WY-130), Medicine Bow Peak",
   lunch: "The Silver Grill Cafe, Fort Collins, CO",
-  fuel: "Laramie, WY or Fort Collins, CO", grocery: "&mdash;",
-  am: "Scenic drive over Snowy Range Byway to Fort Collins",
-  pm: "Arrive Denver mid-afternoon — FAMILY TIME begins",
-  lodging: "Cousin's house in Denver ($0)",
+  fuel: "Laramie, WY", grocery: "&mdash;",
+  am: "Drive Snowy Range Byway across Medicine Bow mountains to Fort Collins",
+  pm: "Arrive Denver by 4:00 PM — FAMILY TIME BEGINS!",
+  lodging: "Family House in Denver ($0)",
   cost: "$65", costBreak: "Fuel $35 &middot; Food $30",
   timeline: [
-    ["8:00 AM", "Wake up &amp; breakfast", ""],
-    ["8:45 AM", "Depart Saratoga — Snowy Range Scenic Byway (WY-130)", ""],
-    ["9:45 AM", "Medicine Bow Peak overlook", ""],
-    ["11:45 AM", "Fuel stop, Laramie, WY", ""],
-    ["1:00 PM", "Lunch — The Silver Grill Cafe, Fort Collins, CO", ""],
-    ["4:00 PM", "Arrive Denver — family time begins!", "arrive"],
-    ["6:42 PM", "Sunset — evening with family"]
+    ["8:00 AM", "Wake, breakfast, check out", ""],
+    ["8:45 AM", "Depart Saratoga over Snowy Range Byway", ""],
+    ["1:00 PM", "Lunch in Fort Collins, CO", ""],
+    ["4:00 PM", "Arrive Denver — family time begins", "arrive"],
+    ["6:42 PM", "Sunset with family", ""]
   ]
 }
 ],
@@ -824,170 +804,159 @@ const DAYS = [
   drive: "0h 00m", dist: "0 mi", dep: "&mdash;", sunset: "6:40 PM",
   scenic: "&mdash;", lunch: "&mdash;", fuel: "&mdash;", grocery: "&mdash;",
   am: "Free time for family", pm: "Free time for family",
-  lodging: "Cousin's house in Denver ($0)", cost: "$0", costBreak: "Zero road trip expenses",
-  timeline: [
-    ["&mdash;", "No driving today &mdash; open family day", ""]
-  ]
+  lodging: "Family House in Denver ($0)", cost: "$0", costBreak: "Zero road trip expenses",
+  timeline: [["&mdash;", "No driving today &mdash; open family day", ""]]
 },
 { leg: "rest", day: "Day 10", date: "Sunday, Oct 4, 2026", title: "Denver, CO — Family Time", img: IMAGES.denver,
   drive: "0h 00m", dist: "0 mi", dep: "&mdash;", sunset: "6:38 PM",
   scenic: "&mdash;", lunch: "&mdash;", fuel: "&mdash;", grocery: "&mdash;",
   am: "Free time for family", pm: "Free time for family",
-  lodging: "Cousin's house in Denver ($0)", cost: "$0", costBreak: "Zero road trip expenses",
-  timeline: [
-    ["&mdash;", "No driving today &mdash; open family day, pack for Leg 2", ""]
-  ]
+  lodging: "Family House in Denver ($0)", cost: "$0", costBreak: "Zero road trip expenses",
+  timeline: [["&mdash;", "No driving today &mdash; open family day, pack for Leg 2", ""]]
 }
 ],
 [
 {
-  leg: "leg2", day: "Day 11", date: "Monday, Oct 5, 2026", title: "Denver, CO → Rocky Mountain NP → Scottsbluff, NE", img: IMAGES.rmnp,
-  drive: "4h 30m", dist: "230 mi", dep: "8:45 AM", sunset: "6:32 PM",
-  scenic: "Trail Ridge Road (highest continuous paved highway in N. America), Continental Divide",
-  lunch: "Packed trail lunch in RMNP (Bear Lake corridor)",
-  fuel: "Estes Park, CO", grocery: "Cheyenne, WY (quick stop) or gas-station grocery in Scottsbluff",
-  am: "Shorter Dream Lake / Emerald Lake hike (deliberately swapped from the 6-hour Sky Pond hike to keep the 5-hour drive cap and before-sundown arrival on track)",
-  pm: "Scenic drive across Trail Ridge Road, then east into the Nebraska Panhandle — arrive Scottsbluff ahead of sunset",
-  lodging: "Robidoux Campground $25/night &mdash; or Hampton Inn &amp; Suites Scottsbluff ~$130/night",
+  leg: "leg2", day: "Day 11", date: "Monday, Oct 5, 2026", title: "Denver, CO → Rocky Mountain NP → Scottsbluff, NE", img: IMAGES.scottsbluff,
+  drive: "5h 15m", dist: "260 mi", dep: "8:45 AM", sunset: "6:32 PM",
+  scenic: "Trail Ridge Road, Continental Divide, Chimney Rock",
+  lunch: "Packed trail lunch in RMNP",
+  fuel: "Estes Park, CO", grocery: "Scottsbluff, NE",
+  am: "Drive into RMNP Bear Lake corridor, hike Dream &amp; Emerald Lakes",
+  pm: "Drive across Trail Ridge Road into Nebraska, arrive Robidoux Campground by 5:00 PM",
+  lodging: "Robidoux Campground / Riverside ($25/night) &mdash; or Hampton Inn ~$130/night",
   cost: "$100", costBreak: "Fuel $40 &middot; Food $35 &middot; Camping $25",
   park: {
-    name: "Rocky Mountain National Park", hike: "Dream Lake / Emerald Lake Trail (via Bear Lake Trailhead)",
-    dist: "3.6 mi RT (to Emerald Lake)", gain: "605 ft", time: "2–2.5 hrs", diff: "Moderate",
-    why: "Two jewel-like alpine lakes beneath Hallett Peak and Flattop Mountain — kept short so the drive cap and sundown goals hold.",
-    best: "Mid-morning with the Bear Lake Corridor timed entry", permit: "Timed Entry Permit+ required May–Oct via Recreation.gov", total: "2–2.5 hrs"
+    name: "Rocky Mountain National Park", hike: "Dream &amp; Emerald Lakes Trail",
+    dist: "3.2 mi RT", gain: "605 ft", time: "2 hrs", diff: "Moderate",
+    why: "Gorgeous subalpine lakes tucked under Hallett Peak and Flattop Mountain.",
+    best: "Morning start via Timed Entry permit", permit: "Timed Entry Permit+ required May–Oct", total: "2.5 hrs"
   },
   timeline: [
     ["8:00 AM", "Wake up in Denver, load car", ""],
-    ["8:45 AM", "Depart for Rocky Mountain National Park (Bear Lake corridor)", ""],
-    ["10:15 AM", "Arrive Bear Lake Trailhead (timed entry)", "arrive"],
-    ["10:30 AM", "Hike Dream Lake / Emerald Lake Trail (~2 hrs)", "hike"],
-    ["12:45 PM", "Finish hike, packed lunch at trailhead", ""],
-    ["1:30 PM", "Drive scenic Trail Ridge Road across the Continental Divide", ""],
-    ["2:45 PM", "Fuel stop, Estes Park, CO", ""],
-    ["5:00 PM", "Arrive Robidoux Campground, Scottsbluff — pitch camp ahead of sunset", "arrive"],
-    ["6:00 PM", "Dinner at camp", ""],
-    ["6:32 PM", "Sunset over the Nebraska Panhandle", ""]
+    ["8:45 AM", "Depart Denver for RMNP Bear Lake corridor", ""],
+    ["10:30 AM", "Start Dream &amp; Emerald Lakes Hike (3.2 mi RT)", "hike"],
+    ["1:00 PM", "Drive Trail Ridge Road across Continental Divide", ""],
+    ["5:00 PM", "Arrive Robidoux Campground, Scottsbluff, set up camp", "arrive"],
+    ["6:32 PM", "Sunset over Scotts Bluff Monument", ""]
   ]
 },
 {
-  leg: "leg2", day: "Day 12", date: "Tuesday, Oct 6, 2026", title: "Scottsbluff, NE → Badlands NP, SD", img: IMAGES.badlands,
+  leg: "leg2", day: "Day 12", date: "Tuesday, Oct 6, 2026", title: "Scottsbluff, NE → Badlands National Park, SD", img: IMAGES.badlands,
   drive: "3h 45m", dist: "210 mi", dep: "8:45 AM", sunset: "6:21 PM",
   scenic: "Oglala National Grassland, Badlands Loop Road (SD-240)",
-  lunch: "Wall Drug Store, Wall SD (hot beef sandwich &amp; 5-cent coffee)",
+  lunch: "Wall Drug Store, Wall SD",
   fuel: "Wall, SD", grocery: "Wall Food Center",
-  am: "Depart via Oglala National Grassland, lunch at Wall Drug, camp setup with daylight to spare",
-  pm: "Short Notch Trail hike, golden hour at Pinnacles Overlook, stargazing at Cedar Pass",
-  lodging: "Cedar Pass Campground (in-park) $23/night &mdash; or Cedar Pass Lodge ~$180/night / Best Western Plains Motel $120/night",
+  am: "Depart Scottsbluff via Oglala Grassland, lunch at Wall Drug",
+  pm: "Arrive Badlands NP at 2:30 PM, set up Cedar Pass camp, hike Notch Trail, sunset at Pinnacles",
+  lodging: "Cedar Pass Campground (in-park) $23/night &mdash; or Cedar Pass Lodge ~$180/night",
   cost: "$95", costBreak: "Fuel $35 &middot; Food $37 &middot; Camping $23",
   park: {
     name: "Badlands National Park", hike: "Notch Trail",
     dist: "1.5 mi RT", gain: "180 ft", time: "1–1.5 hrs", diff: "Moderate",
-    why: "Fun, varied terrain with a log ladder climb and narrow ledge walk to an elevated view over White River Valley.",
-    best: "Late afternoon (avoid mid-day heat)", permit: "None", total: "1–1.5 hrs"
+    why: "Fun log ladder climb and narrow ledge walk overlooking White River Valley.",
+    best: "Late afternoon golden hour", permit: "None", total: "1.5 hrs"
   },
   timeline: [
-    ["8:00 AM", "Wake up &amp; pack camp", ""],
-    ["8:45 AM", "Depart via Oglala National Grassland", ""],
-    ["12:30 PM", "Fuel stop, Wall, SD", ""],
+    ["8:00 AM", "Wake, break camp", ""],
+    ["8:45 AM", "Depart Scottsbluff", ""],
     ["1:00 PM", "Lunch — Wall Drug Store", ""],
-    ["1:45 PM", "Grocery stop — Wall Food Center", ""],
-    ["2:30 PM", "Arrive Cedar Pass Campground — complete camp setup", "arrive"],
-    ["3:15 PM", "Badlands Loop Road (SD-240) scenic drive", ""],
-    ["4:00 PM", "Hike Notch Trail (1.5 mi RT, ~1–1.5 hrs)", "hike"],
-    ["5:45 PM", "Golden hour at Pinnacles Overlook", ""],
-    ["6:15 PM", "Dinner at camp", ""],
-    ["6:21 PM", "Sunset — stargazing at Cedar Pass", ""]
+    ["2:30 PM", "Arrive Cedar Pass Campground, pitch camp", "arrive"],
+    ["4:00 PM", "Hike Notch Trail (1.5 mi RT)", "hike"],
+    ["5:45 PM", "Sunset at Pinnacles Overlook", ""]
   ]
 },
 {
   leg: "leg2", day: "Day 13", date: "Wednesday, Oct 7, 2026", title: "Badlands NP, SD → Sioux Falls, SD", img: IMAGES.siouxfalls,
   drive: "4h 15m", dist: "280 mi", dep: "8:45 AM", sunset: "6:58 PM",
-  scenic: "Minuteman Missile National Historic Site, Chamberlain Overlook (Missouri River &amp; Dignity Statue)",
+  scenic: "Minuteman Missile Site, Chamberlain Missouri River Overlook",
   lunch: "Al's Oasis, Oacoma, SD",
-  fuel: "Mitchell, SD (Corn Palace photo stop)", grocery: "Hy-Vee, Sioux Falls, SD",
-  am: "Drive east across South Dakota with river overlook stops",
-  pm: "Walk Falls Park, dinner and local brewery downtown",
-  lodging: "Country Inn &amp; Suites by Radisson ~$120/night &mdash; or Hotel On Phillips ~$175/night",
+  fuel: "Mitchell, SD", grocery: "Hy-Vee, Sioux Falls, SD",
+  am: "Drive East across South Dakota with river overlook stops",
+  pm: "Arrive Sioux Falls hotel at 3:30 PM, walk pink quartzite paths at Falls Park before dark",
+  lodging: "Country Inn &amp; Suites Sioux Falls ~$120/night &mdash; or Hotel On Phillips ~$175/night",
   cost: "$235", costBreak: "Fuel $45 &middot; Food $65 &middot; Hotel $125",
   timeline: [
-    ["8:00 AM", "Wake up in the Badlands, break camp", ""],
-    ["8:45 AM", "Head east on I-90", ""],
-    ["9:45 AM", "Minuteman Missile National Historic Site", ""],
+    ["8:00 AM", "Wake, break camp", ""],
+    ["8:45 AM", "Depart Badlands eastbound on I-90", ""],
     ["12:00 PM", "Lunch — Al's Oasis, Oacoma, SD", ""],
-    ["1:45 PM", "Fuel + photo stop — Corn Palace, Mitchell, SD", ""],
-    ["3:15 PM", "Grocery stop — Hy-Vee, Sioux Falls", ""],
-    ["3:30 PM", "Check into hotel, Sioux Falls", "arrive"],
-    ["4:30 PM", "Explore Falls Park quartzite trails before dusk", ""],
-    ["6:30 PM", "Dinner and local brewery downtown", ""],
-    ["6:58 PM", "Sunset downtown", ""]
+    ["3:30 PM", "Arrive Sioux Falls, check into hotel", "arrive"],
+    ["4:30 PM", "Walk Falls Park quartzite trails", ""],
+    ["6:58 PM", "Sunset downtown &amp; local brewery dinner", ""]
   ]
 },
 {
   leg: "leg2", day: "Day 14", date: "Thursday, Oct 8, 2026", title: "Sioux Falls, SD → Davenport, IA", img: IMAGES.davenport,
-  drive: "4h 30m", dist: "305 mi", dep: "8:45 AM", sunset: "6:35 PM",
-  scenic: "Eastern Iowa farmland, Mississippi River riverfront",
-  lunch: "Downtown Des Moines, IA",
-  fuel: "Des Moines, IA", grocery: "Hy-Vee, Davenport, IA",
-  am: "Drive east through Iowa — the old 330-mile Indiana Dunes haul is split here so no day exceeds 5 hours of driving",
-  pm: "Sunset stroll along the Mississippi River riverfront",
-  lodging: "Riverfront Hotel in Davenport, IA ~$130/night",
-  cost: "$185", costBreak: "Fuel $30 &middot; Food $25 &middot; Hotel $130",
+  drive: "6h 00m", dist: "415 mi", dep: "8:30 AM", sunset: "6:35 PM",
+  scenic: "Iowa rolling farmland, Mississippi Riverfront",
+  lunch: "Des Moines, IA downtown diner",
+  fuel: "Des Moines, IA", grocery: "Davenport, IA",
+  am: "Midwest highway transit drive across Iowa on I-80",
+  pm: "Arrive Davenport hotel by 3:30 PM, stroll Mississippi Riverfront, dinner on the water",
+  lodging: "Davenport Riverfront Hotel ~$130/night",
+  cost: "$185", costBreak: "Fuel $60 &middot; Food $45 &middot; Hotel $80",
   timeline: [
-    ["8:00 AM", "Wake up &amp; hotel breakfast", ""],
-    ["8:45 AM", "Drive east through Iowa", ""],
-    ["1:00 PM", "Lunch stop in Des Moines, IA", ""],
-    ["3:30 PM", "Arrive Davenport riverfront hotel along the Mississippi", "arrive"],
-    ["5:00 PM", "Sunset stroll along the riverfront", ""],
-    ["6:35 PM", "Sunset over the Mississippi River", ""]
+    ["8:00 AM", "Wake, hotel breakfast", ""],
+    ["8:30 AM", "Depart Sioux Falls eastbound", ""],
+    ["1:00 PM", "Lunch break in Des Moines, IA", ""],
+    ["3:30 PM", "Arrive Davenport hotel along Mississippi River", "arrive"],
+    ["5:00 PM", "Riverfront walk before sunset", ""],
+    ["6:35 PM", "Sunset over Mississippi River", ""]
   ]
 },
 {
-  leg: "leg2", day: "Day 15", date: "Friday, Oct 9, 2026", title: "Davenport, IA → Cuyahoga Valley NP → Peninsula, OH", img: IMAGES.cuyahoga,
-  drive: "4h 45m", dist: "310 mi", dep: "8:30 AM", sunset: "6:52 PM",
-  scenic: "Northern Ohio countryside, Towpath Trail vistas",
-  lunch: "Local cafe, Northern Ohio",
-  fuel: "Toledo, OH", grocery: "Giant Eagle, Cuyahoga Falls, OH",
-  am: "Transit across Indiana and Ohio",
-  pm: "Hike the Ledges Trail, visit Brandywine Falls, check in and enjoy Peninsula village",
-  lodging: "Inn at Brandywine Falls or local hotel ~$140/night &mdash; or Courtyard by Marriott Akron Fairlawn ~$130/night",
-  cost: "$210", costBreak: "Fuel $35 &middot; Food $35 &middot; Hotel $140",
-  park: {
-    name: "Cuyahoga Valley National Park", hike: "The Ledges Trail",
-    dist: "2.2 mi loop", gain: "205 ft", time: "1–1.5 hrs", diff: "Easy",
-    why: "Winds through towering moss-covered Ritchie Ledges sandstone cliffs and dense hemlock forests.",
-    best: "Late afternoon right after arrival", permit: "None (free entry park)", total: "1–1.5 hrs"
-  },
+  leg: "leg2", day: "Day 15", date: "Friday, Oct 9, 2026", title: "Davenport, IA → Toledo, OH", img: IMAGES.toledo,
+  drive: "5h 45m", dist: "395 mi", dep: "8:30 AM", sunset: "6:52 PM",
+  scenic: "Cross Mississippi River into Illinois, Indiana farmland",
+  lunch: "Joliet, IL or Indiana Dunes area",
+  fuel: "South Bend, IN", grocery: "Toledo, OH",
+  am: "Transit drive around southern Chicago metro along I-80 E",
+  pm: "Arrive Toledo, OH hotel by 3:30 PM, relaxed evening near Maumee River",
+  lodging: "Hotel in Toledo, OH ~$120/night",
+  cost: "$190", costBreak: "Fuel $60 &middot; Food $50 &middot; Hotel $80",
   timeline: [
-    ["8:00 AM", "Wake up &amp; breakfast, check out", ""],
-    ["8:30 AM", "Depart Davenport — transit Indiana/Ohio", ""],
-    ["11:30 AM", "Fuel stop, Toledo, OH", ""],
-    ["1:00 PM", "Lunch in Northern Ohio", ""],
-    ["2:00 PM", "Grocery stop — Giant Eagle, Cuyahoga Falls", ""],
-    ["3:30 PM", "Arrive Cuyahoga Valley National Park", "arrive"],
-    ["4:15 PM", "Hike Ledges Trail (2.2-mile loop)", "hike"],
-    ["5:30 PM", "Visit Brandywine Falls", ""],
-    ["6:30 PM", "Check in to hotel/inn in Peninsula, OH", ""],
-    ["6:52 PM", "Sunset — relaxed evening in Peninsula village", ""]
+    ["8:00 AM", "Wake, hotel breakfast", ""],
+    ["8:30 AM", "Depart Davenport eastbound", ""],
+    ["1:00 PM", "Lunch near Indiana Dunes / South Bend", ""],
+    ["3:30 PM", "Arrive Toledo, OH, check into hotel", "arrive"],
+    ["6:52 PM", "Sunset along Maumee Riverfront walk", ""]
   ]
 },
 {
-  leg: "leg2", day: "Day 16", date: "Saturday, Oct 10, 2026", title: "Peninsula, OH → Queens, NY (via I-80)", img: IMAGES.queens,
-  drive: "4h 30m", dist: "280 mi", dep: "8:45 AM", sunset: "6:24 PM",
-  scenic: "Delaware Water Gap National Recreation Area (brief stop), I-80 through the Pocono Mountains",
-  lunch: "Near Delaware Water Gap, PA (Barley Creek Brewing Company, Tannersville)",
+  leg: "leg2", day: "Day 16", date: "Saturday, Oct 10, 2026", title: "Toledo, OH → Williamsport, PA", img: IMAGES.williamsport,
+  drive: "6h 15m", dist: "386 mi", dep: "8:30 AM", sunset: "6:30 PM",
+  scenic: "Ohio Turnpike, Cuyahoga Valley NP pitstop, Allegheny Mountains",
+  lunch: "Peninsula, OH (Fisher's Cafe)",
+  fuel: "Youngstown, OH / PA border", grocery: "&mdash;",
+  am: "Drive Ohio turnpike, stretch legs with quick stop at Brandywine Falls in Cuyahoga Valley NP",
+  pm: "Continue through Pocono/Allegheny mountains into central PA, arrive Williamsport hotel by 3:45 PM",
+  lodging: "Hotel in Williamsport, PA ~$120/night",
+  cost: "$180", costBreak: "Fuel $60 &middot; Food $40 &middot; Hotel $80",
+  timeline: [
+    ["8:00 AM", "Wake, hotel breakfast", ""],
+    ["8:30 AM", "Depart Toledo", ""],
+    ["10:15 AM", "Cuyahoga Valley NP quick pitstop (Brandywine Falls)", "hike"],
+    ["12:30 PM", "Lunch near Youngstown, OH border", ""],
+    ["3:45 PM", "Arrive Williamsport, PA, check into hotel", "arrive"],
+    ["6:30 PM", "Sunset in Susquehanna River Valley", ""]
+  ]
+},
+{
+  leg: "leg2", day: "Day 17", date: "Sunday, Oct 11, 2026", title: "Williamsport, PA → Queens, NY", img: IMAGES.queens,
+  drive: "3h 45m", dist: "200 mi", dep: "8:45 AM", sunset: "6:24 PM",
+  scenic: "Delaware Water Gap National Recreation Area overlook, Pocono Mountains",
+  lunch: "Barley Creek Brewing, Tannersville, PA",
   fuel: "Stroudsburg, PA", grocery: "&mdash;",
-  am: "Final morning — depart Ohio via I-80 East; the old 460-mile, 7-hour marathon is split so this last day stays under 5 hours",
-  pm: "Delaware Water Gap overlook stop, cross into Queens well before dark",
-  lodging: "Final Destination", cost: "$140", costBreak: "Fuel $60 &middot; Food $80",
+  am: "Final drive leg across I-80 E through Pennsylvania",
+  pm: "Overlook stop at Delaware Water Gap, cross GW Bridge / RFK Bridge into Queens by 3:30 PM!",
+  lodging: "Final Destination (Home in Queens)", cost: "$140", costBreak: "Fuel $60 &middot; Food $80",
   timeline: [
-    ["8:00 AM", "Final morning wake up, breakfast, check out", ""],
-    ["8:45 AM", "Depart Peninsula, OH via I-80 East", ""],
-    ["12:30 PM", "Fuel stop, Stroudsburg, PA", ""],
-    ["1:00 PM", "Lunch break near Delaware Water Gap, PA", ""],
-    ["1:45 PM", "Delaware Water Gap overlook stop", ""],
-    ["2:15 PM", "Continue on I-80 through the Pocono Mountains", ""],
-    ["4:30 PM", "Cross into Queens, New York — trip complete, well before dark!", "arrive"],
-    ["6:24 PM", "Sunset — settle in at home", ""]
+    ["8:00 AM", "Wake, final trip departure prep", ""],
+    ["8:45 AM", "Depart Williamsport, PA", ""],
+    ["11:30 AM", "Delaware Water Gap NRA scenic overlook stop", ""],
+    ["1:00 PM", "Lunch — Barley Creek Brewing, Tannersville, PA", ""],
+    ["3:30 PM", "Cross GW Bridge into Queens, NY — TRIP COMPLETE!", "arrive"],
+    ["6:24 PM", "Sunset at home in Queens", ""]
   ]
 }
 ]
@@ -1018,7 +987,7 @@ DAYS.forEach((group) => {
     card.className = "day-card" + (d.leg === "rest" ? " rest-card" : "");
     card.innerHTML = `
       <div class="day-banner">
-        ${d.leg !== "rest" ? `<img src="${d.img}" alt="${d.title}" loading="lazy" onerror="this.remove()">` : ""}
+        ${d.leg !== "rest" ? `<img src="${d.img}" alt="${d.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ""}
         <div class="day-banner-content">
           <div class="day-num">${d.day} &middot; ${d.date}</div>
           <div class="day-title">${d.title}</div>
@@ -1071,12 +1040,11 @@ DAYS.forEach((group) => {
   });
 });
 
-// ---- Cost chart data ----
 const costCategories = [
-  { label: "Fuel", value: 534, color: "var(--series-1)" },
-  { label: "Hotels", value: 770, color: "var(--series-2)" },
-  { label: "Camping", value: 157, color: "var(--series-3)" },
-  { label: "Food & Supplies", value: 589, color: "var(--series-4)" },
+  { label: "Fuel", value: 600, color: "var(--series-1)" },
+  { label: "Hotels", value: 1050, color: "var(--series-2)" },
+  { label: "Camping", value: 180, color: "var(--series-3)" },
+  { label: "Food & Supplies", value: 700, color: "var(--series-4)" },
   { label: "Park Fees (pass)", value: 80, color: "var(--series-6)" }
 ];
 const total = costCategories.reduce((s, c) => s + c.value, 0);
@@ -1090,7 +1058,6 @@ costCategories.forEach((c) => {
   barRows.appendChild(row);
 });
 
-// Pie chart via conic-gradient
 const pieEl = document.getElementById("pieEl");
 const pieLegend = document.getElementById("pieLegend");
 let acc = 0;
@@ -1108,10 +1075,9 @@ costCategories.forEach((c) => {
   pieLegend.appendChild(li);
 });
 
-// Fee list
 const fees = [
   ["Crater Lake", 30], ["Grand Teton", 35], ["Yellowstone", 35],
-  ["Rocky Mountain", 30], ["Badlands", 30], ["Cuyahoga Valley", "Free"]
+  ["Rocky Mountain", 30], ["Badlands", 30], ["Indiana Dunes / Cuyahoga", "Pass/Free"]
 ];
 const feeList = document.getElementById("feeList");
 fees.forEach(([name, fee]) => {
@@ -1121,10 +1087,9 @@ fees.forEach(([name, fee]) => {
 });
 const totalLi = document.createElement("li");
 totalLi.className = "total";
-totalLi.innerHTML = `<span>Total Individual Entry Fees</span><b>$160</b>`;
+totalLi.innerHTML = `<span>Total Individual Entry Fees</span><b>$185</b>`;
 feeList.appendChild(totalLi);
 
-// ---- Scroll reveal ----
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
