@@ -459,12 +459,12 @@ footer {
 <section class="hero">
   <div class="hero-content">
     <h1>Milpitas, CA &rarr; Queens, NY</h1>
-    <p class="sub">A 17-day, ~3,700-mile cross-country road trip through 10 states — 2 full days in Grand Teton, national parks, campfires, and family time in Denver.<br><b>September 25 &ndash; October 11, 2026</b></p>
+    <p class="sub">A 17-day, ~3,700-mile cross-country road trip through 10 states — Fowlers Campground, Crater Lake, Grand Teton 9-mile hike, Yellowstone hike &amp; Saratoga, and Denver family time.<br><b>September 25 &ndash; October 11, 2026</b></p>
     <div class="hero-stats">
       <div class="hero-stat"><span class="num">17</span><span class="lbl">Days</span></div>
       <div class="hero-stat"><span class="num">3,700</span><span class="lbl">Miles</span></div>
       <div class="hero-stat"><span class="num">7</span><span class="lbl">National Parks</span></div>
-      <div class="hero-stat"><span class="num">~$2,610</span><span class="lbl">Est. Total Cost</span></div>
+      <div class="hero-stat"><span class="num">~$2,560</span><span class="lbl">Est. Total Cost</span></div>
     </div>
   </div>
   <div class="scroll-cue">&#8595;</div>
@@ -475,7 +475,7 @@ footer {
   <p class="section-sub">10 states, coast to coast</p>
   <div class="route-line" id="routeLine">
     <div class="route-node"><b>Milpitas</b>CA</div>
-    <div class="route-node"><b>Mt. Shasta</b>CA</div>
+    <div class="route-node"><b>Fowler Camp</b>CA</div>
     <div class="route-node"><b>Crater Lake</b>OR</div>
     <div class="route-node"><b>Boise</b>ID</div>
     <div class="route-node"><b>Grand Teton</b>WY</div>
@@ -510,7 +510,7 @@ footer {
 
 <div class="cost-section reveal">
   <h2 class="section-title">Cost Breakdown &amp; Park Pass Analysis</h2>
-  <p class="section-sub">~$2,610 estimated total trip cost</p>
+  <p class="section-sub">~$2,560 estimated total trip cost</p>
   <div class="cost-grid">
     <div class="chart-card" id="barChart">
       <h3>Cost by Category</h3>
@@ -529,7 +529,7 @@ footer {
     <h3>National Park Entrance Fees</h3>
     <ul class="fee-list" id="feeList"></ul>
     <div class="pass-callout">
-      Buy the <b>America the Beautiful Interagency Pass ($80)</b> — pays for itself by Day 5 and saves <b>&gt;$100</b> total vs. paying individual entrance fees ($185).
+      Buy the <b>America the Beautiful Interagency Pass ($80)</b> — pays for itself by Day 6 and saves <b>&gt;$100</b> total vs. paying individual entrance fees ($185).
     </div>
   </div>
 </div>
@@ -582,12 +582,11 @@ footer {
   <h2 class="section-title">Mandatory Advance Reservations</h2>
   <p class="section-sub">Book via Recreation.gov — 1 to 6 months ahead</p>
   <div class="reserv-grid">
+    <div class="reserv-item"><b>Fowler Campground</b>McCloud, CA (2 nights)</div>
     <div class="reserv-item"><b>Mazama Campground</b>Crater Lake NP</div>
-    <div class="reserv-item"><b>Gros Ventre Campground</b>Grand Teton NP (2 nights)</div>
-    <div class="reserv-item"><b>Madison Campground</b>Yellowstone NP</div>
+    <div class="reserv-item"><b>Colter Bay / Gros Ventre</b>Grand Teton NP</div>
     <div class="reserv-item"><b>Cedar Pass Campground</b>Badlands NP</div>
     <div class="reserv-item"><b>Robidoux Campground</b>Scottsbluff, NE</div>
-    <div class="reserv-item"><b>RMNP Timed Entry Permit+</b>Bear Lake Road — rolling release 30 days prior</div>
   </div>
 </div>
 
@@ -604,7 +603,6 @@ footer {
 <footer>Cross-Country Road Trip Itinerary &middot; Milpitas, CA &rarr; Queens, NY &middot; 17 Days, ~3,700 miles</footer>
 
 <script>
-// Verified destination-specific photos from Wikimedia Commons
 const IMAGES = {
   shasta: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Mount_Shasta%2C_Lake_Siskiyou%2C_SW_view.jpg/1280px-Mount_Shasta%2C_Lake_Siskiyou%2C_SW_view.jpg",
   craterlake: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Crater_Lake_winter_pano2.jpg/1280px-Crater_Lake_winter_pano2.jpg",
@@ -625,14 +623,14 @@ const IMAGES = {
 const DAYS = [
 [
 {
-  leg: "leg1", day: "Day 1", date: "Friday, Sep 25, 2026", title: "Milpitas, CA → McCloud, CA", img: IMAGES.shasta,
+  leg: "leg1", day: "Day 1", date: "Friday, Sep 25, 2026", title: "Milpitas, CA → Fowler Campground, CA", img: IMAGES.shasta,
   drive: "4h 30m", dist: "290 mi", dep: "8:45 AM", sunset: "7:02 PM",
   scenic: "Sundial Bridge (Redding), Castle Crags State Park views",
   lunch: "Black Bear Diner, Redding, CA",
   fuel: "Redding, CA (Chevron)", grocery: "Safeway, Redding, CA",
   am: "Depart Milpitas at 8:45 AM, drive to Redding for lunch &amp; grocery restock",
-  pm: "Arrive at McCloud by 3:45 PM, pitch camp, walk McCloud Falls loop, campfire beneath Mt. Shasta",
-  lodging: "Fowler Campground (USFS) $18/night &mdash; or McCloud Hotel ~$180/night",
+  pm: "Arrive at Fowler Campground by 3:45 PM, pitch camp, walk McCloud Falls loop, campfire beneath Mt. Shasta",
+  lodging: "Fowler Campground (USFS) $18/night (Night 1/2)",
   cost: "$115", costBreak: "Fuel $50 &middot; Food $45 &middot; Camping $20",
   timeline: [
     ["8:00 AM", "Wake, breakfast, load car", ""],
@@ -644,12 +642,31 @@ const DAYS = [
   ]
 },
 {
-  leg: "leg1", day: "Day 2", date: "Saturday, Sep 26, 2026", title: "Mount Shasta, CA → Crater Lake NP, OR", img: IMAGES.craterlake,
-  drive: "2h 45m", dist: "145 mi", dep: "8:45 AM", sunset: "7:00 PM",
+  leg: "leg1", day: "Day 2", date: "Saturday, Sep 26, 2026", title: "Mount Shasta Exploration (Fowler Campground Stay)", img: IMAGES.shasta,
+  drive: "1h 00m", dist: "40 mi", dep: "9:00 AM", sunset: "7:00 PM",
+  scenic: "McCloud Falls (Lower, Middle, Upper), Mt. Shasta viewpoints",
+  lunch: "McCloud Meat Market &amp; Deli",
+  fuel: "McCloud, CA", grocery: "McCloud Market",
+  am: "Morning hike around Heart Lake Trail or Castle Lake overlooking Mt. Shasta",
+  pm: "Explore McCloud River Three Falls trail, relax at Fowler Campground campfire",
+  lodging: "Fowler Campground (USFS) $18/night (Night 2/2)",
+  cost: "$55", costBreak: "Fuel $15 &middot; Food $22 &middot; Camping $18",
+  timeline: [
+    ["8:30 AM", "Wake up at camp, camp stove coffee &amp; breakfast", ""],
+    ["9:30 AM", "Hike Castle Lake to Heart Lake Trail (3.0 mi RT)", "hike"],
+    ["1:00 PM", "Lunch break at McCloud Meat Market &amp; Deli", ""],
+    ["2:30 PM", "Full McCloud River 3-Falls Trail Walk", "hike"],
+    ["5:30 PM", "Return to Fowler Campground, prep campfire dinner", "arrive"],
+    ["7:00 PM", "Sunset — campfire under Mt. Shasta", ""]
+  ]
+},
+{
+  leg: "leg1", day: "Day 3", date: "Sunday, Sep 27, 2026", title: "Fowler Campground, CA → Oregon (Crater Lake NP)", img: IMAGES.craterlake,
+  drive: "2h 45m", dist: "145 mi", dep: "8:45 AM", sunset: "6:58 PM",
   scenic: "Volcanic Legacy Scenic Byway, Upper Klamath Lake",
   lunch: "Beckie's Cafe, Union Creek (homemade pie)",
   fuel: "Klamath Falls, OR", grocery: "Fred Meyer, Klamath Falls, OR",
-  am: "Depart McCloud at 8:45 AM, drive up through Klamath Falls, arrive at Crater Lake by 11:45 AM",
+  am: "Depart Fowler Campground at 8:45 AM, drive north into Oregon, arrive Crater Lake by 11:45 AM",
   pm: "Check in at Mazama Campground, hike Garfield Peak, Rim Drive overlooks, sunset at Rim Village",
   lodging: "Mazama Campground (in-park) $23/night &mdash; or Crater Lake Lodge $250+/night",
   cost: "$100", costBreak: "Fuel $30 &middot; Food $45 &middot; Camping $25",
@@ -660,18 +677,18 @@ const DAYS = [
     best: "Early afternoon golden hour", permit: "None (standard entrance fee)", total: "6–8 hrs"
   },
   timeline: [
-    ["8:00 AM", "Wake, break camp", ""],
-    ["8:45 AM", "Depart McCloud", ""],
+    ["8:00 AM", "Wake, break camp at Fowler", ""],
+    ["8:45 AM", "Depart for Oregon", ""],
     ["11:45 AM", "Arrive Mazama Campground, set up camp", "arrive"],
     ["12:30 PM", "Lunch — Beckie's Cafe", ""],
     ["1:30 PM", "Hike Garfield Peak Trail (3.6 mi RT)", "hike"],
     ["5:30 PM", "Drive Rim Drive to Cloudcap Overlook", ""],
-    ["7:00 PM", "Sunset at Rim Village Overlook", ""]
+    ["6:58 PM", "Sunset at Rim Village Overlook", ""]
   ]
 },
 {
-  leg: "leg1", day: "Day 3", date: "Sunday, Sep 27, 2026", title: "Crater Lake, OR → Boise, ID (Direct)", img: IMAGES.boise,
-  drive: "7h 00m", dist: "410 mi", dep: "8:30 AM", sunset: "7:35 PM",
+  leg: "leg1", day: "Day 4", date: "Monday, Sep 28, 2026", title: "Crater Lake, OR → Boise, ID", img: IMAGES.boise,
+  drive: "7h 00m", dist: "410 mi", dep: "8:30 AM", sunset: "7:33 PM",
   scenic: "Oregon High Desert Byway, Malheur National Wildlife Refuge",
   lunch: "Pine Room Steakhouse or local diner, Burns, OR",
   fuel: "Burns, OR", grocery: "WinCo Foods, Boise, ID",
@@ -686,98 +703,86 @@ const DAYS = [
     ["4:00 PM", "Arrive Boise, check into downtown hotel", "arrive"],
     ["5:30 PM", "Walk or bike the Boise River Greenbelt", ""],
     ["6:30 PM", "Dinner in the Basque Block", ""],
-    ["7:35 PM", "Sunset — explore downtown Boise", ""]
+    ["7:33 PM", "Sunset — explore downtown Boise", ""]
   ]
 },
 {
-  leg: "leg1", day: "Day 4", date: "Monday, Sep 28, 2026", title: "Boise, ID → Grand Teton NP, WY", img: IMAGES.teton,
-  drive: "4h 45m", dist: "275 mi", dep: "8:30 AM", sunset: "7:10 PM",
-  scenic: "Craters of the Moon, Snake River Canyon, Teton Pass Highway",
-  lunch: "Picnic or local cafe, Victor, ID",
-  fuel: "Idaho Falls, ID", grocery: "Albertsons, Jackson, WY",
-  am: "Drive to Grand Teton via Craters of the Moon and Teton Pass",
-  pm: "Arrive at Gros Ventre Campground by 3:30 PM, set up tent, sunset at Schwabacher Landing",
-  lodging: "Gros Ventre Campground (in-park) $38/night &mdash; or Virginian Lodge $220/night",
-  cost: "$125", costBreak: "Fuel $50 &middot; Food $35 &middot; Camping $40",
-  timeline: [
-    ["8:00 AM", "Wake, hotel breakfast", ""],
-    ["8:30 AM", "Depart Boise", ""],
-    ["11:00 AM", "Craters of the Moon National Monument stop", ""],
-    ["1:30 PM", "Lunch in Victor, ID &amp; drive over Teton Pass", ""],
-    ["3:30 PM", "Arrive Gros Ventre Campground, set up camp", "arrive"],
-    ["5:45 PM", "Drive to Schwabacher Landing for golden hour", ""],
-    ["7:10 PM", "Sunset behind Cathedral Group reflected on Snake River", ""]
-  ]
-},
-{
-  leg: "leg1", day: "Day 5", date: "Tuesday, Sep 29, 2026", title: "Grand Teton NP — Full Day 1 (Cascade Canyon)", img: IMAGES.teton,
-  drive: "0h 30m", dist: "20 mi", dep: "8:30 AM", sunset: "7:08 PM",
-  scenic: "Jenny Lake, Hidden Falls, Inspiration Point, Cascade Canyon",
-  lunch: "Packed trail lunch in Cascade Canyon",
+  leg: "leg1", day: "Day 5", date: "Tuesday, Sep 29, 2026", title: "Boise, ID → Grand Teton National Park Stay", img: IMAGES.teton,
+  drive: "5h 30m", dist: "310 mi", dep: "8:00 AM", sunset: "7:08 PM",
+  scenic: "Snake River Canyon, Teton Pass Overlooks, Schwabacher Landing",
+  lunch: "Jackson Hole Town Square",
   fuel: "Jackson, WY", grocery: "Jackson Hole Supermarket",
-  am: "8:00 AM wake up, Jenny Lake boat shuttle across, hike Cascade Canyon Trail",
-  pm: "Finish hike, relax at String Lake, dinner in Jackson Hole town square, sunset at Oxbow Bend",
-  lodging: "Gros Ventre Campground (in-park) $38/night &mdash; or Jackson Hotel",
-  cost: "$40", costBreak: "Food $35 &middot; Camping $5",
+  am: "Drive east from Boise across southern Idaho into Wyoming, arriving at Grand Teton by 2:00 PM",
+  pm: "Check into Colter Bay / Gros Ventre Campground, pitch tent, scenic evening stroll along Jenny Lake &amp; sunset at Schwabacher Landing",
+  lodging: "Colter Bay or Gros Ventre Campground (Grand Teton NP) $35/night",
+  cost: "$125", costBreak: "Fuel $55 &middot; Food $35 &middot; Camping $35",
   park: {
-    name: "Grand Teton NP — Hike #1", hike: "Cascade Canyon Trail (via Jenny Lake Boat Shuttle)",
-    dist: "9.1 mi RT", gain: "1,100 ft", time: "4.5–5.5 hrs", diff: "Challenging",
-    why: "Dramatic canyon walls, active moose sightings, Mount Owen and Grand Teton towering overhead.",
-    best: "Morning shuttle across Jenny Lake", permit: "Boat shuttle on-site; no hike permit", total: "5–6 hrs"
+    name: "Grand Teton National Park Arrival", hike: "Schwabacher Landing &amp; Jenny Lake Overlook",
+    dist: "1.0 mi", gain: "50 ft", time: "1 hr", diff: "Easy",
+    why: "Stunning Teton Range reflections in the Snake River at sunset.",
+    best: "Late afternoon golden hour", permit: "National Park Pass", total: "3–4 hrs"
   },
   timeline: [
-    ["8:00 AM", "Wake, quick breakfast at camp", ""],
-    ["8:30 AM", "Drive to Jenny Lake trailhead", ""],
-    ["8:45 AM", "Jenny Lake boat shuttle across", ""],
-    ["9:00 AM", "Start Cascade Canyon Trail hike (9.1 mi RT)", "hike"],
-    ["2:30 PM", "Finish hike, relax at String Lake", ""],
-    ["5:30 PM", "Dinner in Jackson Hole Town Square", ""],
-    ["7:08 PM", "Sunset at Oxbow Bend", ""]
+    ["7:15 AM", "Wake up, hotel check out", ""],
+    ["8:00 AM", "Depart Boise for Grand Teton NP", ""],
+    ["1:00 PM", "Lunch &amp; grocery restock in Jackson, WY", ""],
+    ["2:15 PM", "Arrive Grand Teton NP, pitch camp at Colter Bay / Gros Ventre", "arrive"],
+    ["4:30 PM", "Scenic drive around Jenny Lake &amp; String Lake", ""],
+    ["6:00 PM", "Walk Schwabacher Landing reflection path", "hike"],
+    ["7:08 PM", "Sunset — campfire dinner at Grand Teton campsite", ""]
   ]
 },
 {
-  leg: "leg1", day: "Day 6", date: "Wednesday, Sep 30, 2026", title: "Grand Teton NP → Yellowstone NP (Madison)", img: IMAGES.yellowstone,
-  drive: "1h 45m", dist: "65 mi", dep: "8:30 AM", sunset: "7:05 PM",
-  scenic: "Taggart Lake, Rockefeller Parkway, West Thumb, Old Faithful",
-  lunch: "Packed trail lunch at Taggart Lake",
-  fuel: "Grant Village, Yellowstone NP", grocery: "Grant Village Store",
-  am: "8:00 AM wake up, hike Taggart &amp; Bradley Lakes Loop in Grand Teton",
-  pm: "Drive north into Yellowstone, view Grand Prismatic Spring &amp; Old Faithful, set up camp at Madison Junction by 4:30 PM",
-  lodging: "Madison Campground (in-park) $30/night &mdash; or Old Faithful Snow Lodge ~$260/night",
-  cost: "$105", costBreak: "Fuel $25 &middot; Food $50 &middot; Camping $30",
+  leg: "leg1", day: "Day 6", date: "Wednesday, Sep 30, 2026", title: "Grand Teton NP (9-Mile Hike Day)", img: IMAGES.teton,
+  drive: "0h 45m", dist: "25 mi", dep: "7:30 AM", sunset: "7:05 PM",
+  scenic: "Cascade Canyon / Lake Solitude Trail, Jenny Lake Boat Shuttle, Inspiration Point",
+  lunch: "Packed trail lunch in Cascade Canyon",
+  fuel: "Colter Bay, WY", grocery: "Colter Bay Village Store",
+  am: "Early morning start for the 9-mile Cascade Canyon to Lake Solitude / Inspiration Point hike in Grand Teton NP",
+  pm: "Finish trail, relax at Jenny Lake, return to camp for campfire dinner under the Teton peaks",
+  lodging: "Colter Bay or Gros Ventre Campground (Grand Teton NP) $35/night",
+  cost: "$70", costBreak: "Fuel $10 &middot; Food $25 &middot; Camping $35",
   park: {
-    name: "Grand Teton NP — Hike #2", hike: "Taggart &amp; Bradley Lakes Loop",
-    dist: "5.3 mi loop", gain: "560 ft", time: "2–2.5 hrs", diff: "Easy",
-    why: "Pristine alpine lakes reflecting the Grand Teton peaks across mirror-like waters.",
-    best: "Morning start before driving into Yellowstone", permit: "None", total: "2.5 hrs"
+    name: "Grand Teton National Park", hike: "Cascade Canyon to Lake Solitude / Inspiration Point",
+    dist: "9.0 mi RT", gain: "1,100 ft", time: "5–6 hrs", diff: "Challenging",
+    why: "The premier alpine canyon trail in Grand Teton with dramatic granite walls, waterfalls, and high mountain lakes.",
+    best: "Early morning trailhead start", permit: "National Park Pass", total: "Full Day"
   },
   timeline: [
-    ["8:00 AM", "Wake, break camp at Gros Ventre", ""],
-    ["8:40 AM", "Start Taggart Lake Loop hike (5.3 mi)", "hike"],
-    ["11:15 AM", "Finish hike, drive north into Yellowstone", ""],
-    ["1:30 PM", "West Thumb Geyser Basin &amp; Old Faithful stops", ""],
-    ["3:30 PM", "Grand Prismatic Spring overlook", ""],
-    ["4:30 PM", "Arrive Madison Campground, set up camp", "arrive"],
-    ["7:05 PM", "Sunset — stargazing at Firehole River", ""]
+    ["6:45 AM", "Wake up at camp, hearty stove breakfast &amp; coffee", ""],
+    ["7:30 AM", "Arrive Jenny Lake Visitor Center, take shuttle boat across", ""],
+    ["8:00 AM", "Begin 9-mile Cascade Canyon hike", "hike"],
+    ["12:00 PM", "Trail lunch in upper Cascade Canyon", ""],
+    ["2:30 PM", "Return to Jenny Lake, boat shuttle back across lake", ""],
+    ["4:00 PM", "Relax at camp, shower, prep campfire dinner", "arrive"],
+    ["7:05 PM", "Sunset over Grand Teton Range from campsite", ""]
   ]
 },
 {
-  leg: "leg1", day: "Day 7", date: "Thursday, Oct 1, 2026", title: "Yellowstone NP → Saratoga, WY", img: IMAGES.saratoga,
-  drive: "4h 45m", dist: "260 mi", dep: "8:45 AM", sunset: "6:50 PM",
-  scenic: "Grand Canyon of the Yellowstone (Artist Point), Wind River Canyon",
-  lunch: "The Cowboy Cafe, Dubois, WY",
+  leg: "leg1", day: "Day 7", date: "Thursday, Oct 1, 2026", title: "Grand Teton NP → Yellowstone NP Hike → Saratoga, WY", img: IMAGES.yellowstone,
+  drive: "4h 45m", dist: "260 mi", dep: "7:30 AM", sunset: "7:03 PM",
+  scenic: "John D. Rockefeller Parkway, Grand Canyon of the Yellowstone, Wind River Canyon",
+  lunch: "Packed trail lunch in Yellowstone / Cowboy Cafe Dubois",
   fuel: "Lander, WY", grocery: "Safeway, Lander, WY",
-  am: "Artist Point overlook stop, then drive south through Wind River Canyon",
-  pm: "Arrive Saratoga by 4:45 PM, check in, soak in public Hobo Hot Springs before sundown",
+  am: "Break camp at Grand Teton, drive north into Yellowstone NP to do the original Yellowstone hike (Grand Canyon of Yellowstone / Mt. Washburn)",
+  pm: "View Grand Prismatic / Old Faithful features, then drive south through Wind River Canyon to Saratoga, WY, soak at Hobo Hot Springs",
   lodging: "Saratoga Hot Springs Resort ~$170/night &mdash; or Best Western Rawlins ~$110/night",
   cost: "$205", costBreak: "Fuel $45 &middot; Food $50 &middot; Hotel $110",
+  park: {
+    name: "Yellowstone National Park", hike: "Grand Canyon of the Yellowstone Rim Trail / Mount Washburn",
+    dist: "4.5 mi RT", gain: "700 ft", time: "2.5 hrs", diff: "Moderate",
+    why: "Breathtaking views of the 308-foot Lower Falls plunging into the yellow volcanic canyon.",
+    best: "Morning light over Artist Point", permit: "National Park Pass", total: "4 hrs"
+  },
   timeline: [
-    ["8:00 AM", "Wake, break camp", ""],
-    ["8:45 AM", "Artist Point overlook (Grand Canyon of Yellowstone)", ""],
-    ["1:00 PM", "Lunch — Dubois, WY", ""],
-    ["4:45 PM", "Arrive Saratoga, check into lodging", "arrive"],
-    ["5:30 PM", "Soak at free public Hobo Hot Springs", ""],
-    ["6:50 PM", "Sunset — relaxed dinner in town", ""]
+    ["6:45 AM", "Wake, break camp at Grand Teton", ""],
+    ["7:30 AM", "Drive north into Yellowstone NP", ""],
+    ["9:00 AM", "Start original Yellowstone hike at Grand Canyon of Yellowstone", "hike"],
+    ["11:30 AM", "Visit Grand Prismatic Spring &amp; Old Faithful", ""],
+    ["1:00 PM", "Lunch break, exit Yellowstone heading south toward Dubois &amp; Wind River Canyon", ""],
+    ["5:30 PM", "Arrive Saratoga, check in to lodging", "arrive"],
+    ["6:15 PM", "Soak at public Hobo Hot Springs", ""],
+    ["7:03 PM", "Sunset — relaxed dinner in town", ""]
   ]
 },
 {
@@ -811,7 +816,7 @@ const DAYS = [
   drive: "0h 00m", dist: "0 mi", dep: "&mdash;", sunset: "6:38 PM",
   scenic: "&mdash;", lunch: "&mdash;", fuel: "&mdash;", grocery: "&mdash;",
   am: "Free time for family", pm: "Free time for family",
-  lodging: "Family House in Denver ($0)", cost: "$0", costBreak: "Zero road trip expenses",
+  lodging: "Family House in Denver ($0)", cost: "$0", costBreak: "Zero road trip expenses, pack for Leg 2",
   timeline: [["&mdash;", "No driving today &mdash; open family day, pack for Leg 2", ""]]
 }
 ],
@@ -1041,10 +1046,10 @@ DAYS.forEach((group) => {
 });
 
 const costCategories = [
-  { label: "Fuel", value: 600, color: "var(--series-1)" },
-  { label: "Hotels", value: 1050, color: "var(--series-2)" },
-  { label: "Camping", value: 180, color: "var(--series-3)" },
-  { label: "Food & Supplies", value: 700, color: "var(--series-4)" },
+  { label: "Fuel", value: 605, color: "var(--series-1)" },
+  { label: "Hotels", value: 990, color: "var(--series-2)" },
+  { label: "Camping", value: 166, color: "var(--series-3)" },
+  { label: "Food & Supplies", value: 719, color: "var(--series-4)" },
   { label: "Park Fees (pass)", value: 80, color: "var(--series-6)" }
 ];
 const total = costCategories.reduce((s, c) => s + c.value, 0);
