@@ -459,12 +459,12 @@ footer {
 <section class="hero">
   <div class="hero-content">
     <h1>Milpitas, CA &rarr; Queens, NY</h1>
-    <p class="sub">A 17-day, ~3,700-mile cross-country road trip through 10 states — Fowlers Campground, Crater Lake, Grand Teton 9-mile hike, Yellowstone hike &amp; Saratoga, and Denver family time.<br><b>September 25 &ndash; October 11, 2026</b></p>
+    <p class="sub">A 17-day, ~3,700-mile cross-country road trip through 10 states <br><b>September 25 &ndash; October 11, 2026</b></p>
     <div class="hero-stats">
       <div class="hero-stat"><span class="num">17</span><span class="lbl">Days</span></div>
       <div class="hero-stat"><span class="num">3,700</span><span class="lbl">Miles</span></div>
       <div class="hero-stat"><span class="num">7</span><span class="lbl">National Parks</span></div>
-      <div class="hero-stat"><span class="num">~$2,560</span><span class="lbl">Est. Total Cost</span></div>
+      <div class="hero-stat"><span class="num">~$2,530</span><span class="lbl">Est. Total Cost</span></div>
     </div>
   </div>
   <div class="scroll-cue">&#8595;</div>
@@ -510,7 +510,7 @@ footer {
 
 <div class="cost-section reveal">
   <h2 class="section-title">Cost Breakdown &amp; Park Pass Analysis</h2>
-  <p class="section-sub">~$2,560 estimated total trip cost</p>
+  <p class="section-sub">~$2,530 estimated total trip cost</p>
   <div class="cost-grid">
     <div class="chart-card" id="barChart">
       <h3>Cost by Category</h3>
@@ -584,7 +584,7 @@ footer {
   <div class="reserv-grid">
     <div class="reserv-item"><b>Fowler Campground</b>McCloud, CA (2 nights)</div>
     <div class="reserv-item"><b>Mazama Campground</b>Crater Lake NP</div>
-    <div class="reserv-item"><b>Colter Bay / Gros Ventre</b>Grand Teton NP</div>
+    <div class="reserv-item"><b>Lewis Lake Campground</b>Yellowstone NP (2 nights)</div>
     <div class="reserv-item"><b>Cedar Pass Campground</b>Badlands NP</div>
     <div class="reserv-item"><b>Robidoux Campground</b>Scottsbluff, NE</div>
   </div>
@@ -707,41 +707,40 @@ const DAYS = [
   ]
 },
 {
-  leg: "leg1", day: "Day 5", date: "Tuesday, Sep 29, 2026", title: "Boise, ID → Grand Teton National Park Stay", img: IMAGES.teton,
-  drive: "5h 30m", dist: "310 mi", dep: "8:00 AM", sunset: "7:08 PM",
-  scenic: "Snake River Canyon, Teton Pass Overlooks, Schwabacher Landing",
+  leg: "leg1", day: "Day 5", date: "Tuesday, Sep 29, 2026", title: "Boise, ID → Lewis Lake Campground (Yellowstone NP)", img: IMAGES.yellowstone,
+  drive: "6h 50m", dist: "370 mi", dep: "8:00 AM", sunset: "7:08 PM",
+  scenic: "Snake River Canyon, Jackson Hole Town Square, Grand Teton NP Scenic Byway, Lewis Lake",
   lunch: "Jackson Hole Town Square",
   fuel: "Jackson, WY", grocery: "Jackson Hole Supermarket",
-  am: "Drive east from Boise across southern Idaho into Wyoming, arriving at Grand Teton by 2:00 PM",
-  pm: "Check into Colter Bay / Gros Ventre Campground, pitch tent, scenic evening stroll along Jenny Lake &amp; sunset at Schwabacher Landing",
-  lodging: "Colter Bay or Gros Ventre Campground (Grand Teton NP) $35/night",
-  cost: "$125", costBreak: "Fuel $55 &middot; Food $35 &middot; Camping $35",
+  am: "Drive east across southern Idaho into Wyoming, stopping in Jackson Hole for lunch and grocery restocking.",
+  pm: "Drive north through Grand Teton NP into Yellowstone via the South Entrance and pitch camp at Lewis Lake Campground.",
+  lodging: "Lewis Lake Campground ($20/night)",
+  cost: "$110", costBreak: "Fuel $55 &middot; Food $35 &middot; Camping $20",
   park: {
-    name: "Grand Teton National Park Arrival", hike: "Schwabacher Landing &amp; Jenny Lake Overlook",
-    dist: "1.0 mi", gain: "50 ft", time: "1 hr", diff: "Easy",
-    why: "Stunning Teton Range reflections in the Snake River at sunset.",
-    best: "Late afternoon golden hour", permit: "National Park Pass", total: "3–4 hrs"
+    name: "Yellowstone NP (Lewis Lake)", hike: "Lewis Lake Shoreline Walk",
+    dist: "1.5 mi RT", gain: "50 ft", time: "1 hr", diff: "Easy",
+    why: "Peaceful lakeside arrival with quiet camping away from main park crowds.",
+    best: "Late afternoon golden hour", permit: "National Park Pass", total: "2–3 hrs"
   },
   timeline: [
-    ["7:15 AM", "Wake up, hotel check out", ""],
-    ["8:00 AM", "Depart Boise for Grand Teton NP", ""],
-    ["1:00 PM", "Lunch &amp; grocery restock in Jackson, WY", ""],
-    ["2:15 PM", "Arrive Grand Teton NP, pitch camp at Colter Bay / Gros Ventre", "arrive"],
-    ["4:30 PM", "Scenic drive around Jenny Lake &amp; String Lake", ""],
-    ["6:00 PM", "Walk Schwabacher Landing reflection path", "hike"],
-    ["7:08 PM", "Sunset — campfire dinner at Grand Teton campsite", ""]
+    ["8:00 AM", "Depart Boise, drive east across southern Idaho into Wyoming", ""],
+    ["1:00 PM", "Stop in Jackson Hole for lunch &amp; grocery restocking", ""],
+    ["3:00 PM", "Drive north through Grand Teton NP into Yellowstone via South Entrance", "arrive"],
+    ["4:30 PM", "Pitch camp at Lewis Lake Campground", "arrive"],
+    ["6:00 PM", "Evening walk along Lewis Lake shore", "hike"],
+    ["7:08 PM", "Sunset — campfire dinner at Lewis Lake Campground", ""]
   ]
 },
 {
-  leg: "leg1", day: "Day 6", date: "Wednesday, Sep 30, 2026", title: "Grand Teton NP (9-Mile Hike Day)", img: IMAGES.teton,
-  drive: "0h 45m", dist: "25 mi", dep: "7:30 AM", sunset: "7:05 PM",
-  scenic: "Cascade Canyon / Lake Solitude Trail, Jenny Lake Boat Shuttle, Inspiration Point",
+  leg: "leg1", day: "Day 6", date: "Wednesday, Sep 30, 2026", title: "Grand Teton Day Trip (from Lewis Lake)", img: IMAGES.teton,
+  drive: "2h 30m", dist: "50 mi", dep: "7:15 AM", sunset: "7:05 PM",
+  scenic: "Cascade Canyon, Lake Solitude, Inspiration Point, Jenny Lake Shuttle Boat",
   lunch: "Packed trail lunch in Cascade Canyon",
-  fuel: "Colter Bay, WY", grocery: "Colter Bay Village Store",
-  am: "Early morning start for the 9-mile Cascade Canyon to Lake Solitude / Inspiration Point hike in Grand Teton NP",
-  pm: "Finish trail, relax at Jenny Lake, return to camp for campfire dinner under the Teton peaks",
-  lodging: "Colter Bay or Gros Ventre Campground (Grand Teton NP) $35/night",
-  cost: "$70", costBreak: "Fuel $10 &middot; Food $25 &middot; Camping $35",
+  fuel: "Colter Bay, WY", grocery: "Lewis Lake Camp Store / Colter Bay",
+  am: "Early drive south from Lewis Lake Campground to Jenny Lake in Grand Teton NP for the 9-mile Cascade Canyon to Lake Solitude / Inspiration Point hike.",
+  pm: "Return north to Lewis Lake Campground for dinner and relaxation.",
+  lodging: "Lewis Lake Campground ($20/night)",
+  cost: "$55", costBreak: "Fuel $10 &middot; Food $25 &middot; Camping $20",
   park: {
     name: "Grand Teton National Park", hike: "Cascade Canyon to Lake Solitude / Inspiration Point",
     dist: "9.0 mi RT", gain: "1,100 ft", time: "5–6 hrs", diff: "Challenging",
@@ -749,40 +748,38 @@ const DAYS = [
     best: "Early morning trailhead start", permit: "National Park Pass", total: "Full Day"
   },
   timeline: [
-    ["6:45 AM", "Wake up at camp, hearty stove breakfast &amp; coffee", ""],
-    ["7:30 AM", "Arrive Jenny Lake Visitor Center, take shuttle boat across", ""],
-    ["8:00 AM", "Begin 9-mile Cascade Canyon hike", "hike"],
-    ["12:00 PM", "Trail lunch in upper Cascade Canyon", ""],
-    ["2:30 PM", "Return to Jenny Lake, boat shuttle back across lake", ""],
-    ["4:00 PM", "Relax at camp, shower, prep campfire dinner", "arrive"],
-    ["7:05 PM", "Sunset over Grand Teton Range from campsite", ""]
+    ["6:30 AM", "Wake up at camp, stove breakfast &amp; coffee", ""],
+    ["7:15 AM", "Early drive south from Lewis Lake Campground to Jenny Lake", ""],
+    ["8:00 AM", "Begin 9-mile Cascade Canyon to Lake Solitude / Inspiration Point hike", "hike"],
+    ["12:30 PM", "Packed trail lunch in Cascade Canyon", ""],
+    ["3:30 PM", "Finish hike, take Jenny Lake shuttle boat back", ""],
+    ["5:00 PM", "Return north to Lewis Lake Campground for dinner &amp; relaxation", "arrive"],
+    ["7:05 PM", "Sunset over Lewis Lake", ""]
   ]
 },
 {
-  leg: "leg1", day: "Day 7", date: "Thursday, Oct 1, 2026", title: "Grand Teton NP → Yellowstone NP Hike → Saratoga, WY", img: IMAGES.yellowstone,
-  drive: "4h 45m", dist: "260 mi", dep: "7:30 AM", sunset: "7:03 PM",
-  scenic: "John D. Rockefeller Parkway, Grand Canyon of the Yellowstone, Wind River Canyon",
+  leg: "leg1", day: "Day 7", date: "Thursday, Oct 1, 2026", title: "Lewis Lake Campground → Yellowstone Hike → Hotel Saratoga, WY", img: IMAGES.saratoga,
+  drive: "5h 15m", dist: "280 mi", dep: "7:30 AM", sunset: "7:03 PM",
+  scenic: "Grand Canyon of the Yellowstone, Grand Prismatic Spring, Old Faithful, Wind River Canyon",
   lunch: "Packed trail lunch in Yellowstone / Cowboy Cafe Dubois",
   fuel: "Lander, WY", grocery: "Safeway, Lander, WY",
-  am: "Break camp at Grand Teton, drive north into Yellowstone NP to do the original Yellowstone hike (Grand Canyon of Yellowstone / Mt. Washburn)",
-  pm: "View Grand Prismatic / Old Faithful features, then drive south through Wind River Canyon to Saratoga, WY, soak at Hobo Hot Springs",
-  lodging: "Saratoga Hot Springs Resort ~$170/night &mdash; or Best Western Rawlins ~$110/night",
+  am: "Break camp at Lewis Lake and head north to explore Grand Canyon of the Yellowstone and Grand Prismatic Spring / Old Faithful.",
+  pm: "Exit Yellowstone south through Dubois and Wind River Canyon to Saratoga, WY. Check into your hotel and enjoy a soak at Hobo Hot Springs.",
+  lodging: "Hotel Saratoga / Saratoga Hot Springs Resort (or local hotel in Saratoga/Rawlins)",
   cost: "$205", costBreak: "Fuel $45 &middot; Food $50 &middot; Hotel $110",
   park: {
-    name: "Yellowstone National Park", hike: "Grand Canyon of the Yellowstone Rim Trail / Mount Washburn",
+    name: "Yellowstone National Park", hike: "Grand Canyon of the Yellowstone &amp; Geothermal Basins",
     dist: "4.5 mi RT", gain: "700 ft", time: "2.5 hrs", diff: "Moderate",
-    why: "Breathtaking views of the 308-foot Lower Falls plunging into the yellow volcanic canyon.",
+    why: "Breathtaking views of Lower Falls and iconic geothermal features like Grand Prismatic Spring &amp; Old Faithful.",
     best: "Morning light over Artist Point", permit: "National Park Pass", total: "4 hrs"
   },
   timeline: [
-    ["6:45 AM", "Wake, break camp at Grand Teton", ""],
-    ["7:30 AM", "Drive north into Yellowstone NP", ""],
-    ["9:00 AM", "Start original Yellowstone hike at Grand Canyon of Yellowstone", "hike"],
-    ["11:30 AM", "Visit Grand Prismatic Spring &amp; Old Faithful", ""],
-    ["1:00 PM", "Lunch break, exit Yellowstone heading south toward Dubois &amp; Wind River Canyon", ""],
-    ["5:30 PM", "Arrive Saratoga, check in to lodging", "arrive"],
-    ["6:15 PM", "Soak at public Hobo Hot Springs", ""],
-    ["7:03 PM", "Sunset — relaxed dinner in town", ""]
+    ["6:45 AM", "Wake, break camp at Lewis Lake Campground", ""],
+    ["7:30 AM", "Head north to explore Grand Canyon of the Yellowstone and Grand Prismatic / Old Faithful", "hike"],
+    ["1:00 PM", "Afternoon exit south through Dubois &amp; Wind River Canyon to Saratoga, WY", ""],
+    ["5:30 PM", "Check into Hotel Saratoga / Saratoga Hot Springs Resort", "arrive"],
+    ["6:15 PM", "Enjoy a soak at Hobo Hot Springs", ""],
+    ["7:03 PM", "Sunset — evening dinner in Saratoga", ""]
   ]
 },
 {
@@ -1048,7 +1045,7 @@ DAYS.forEach((group) => {
 const costCategories = [
   { label: "Fuel", value: 605, color: "var(--series-1)" },
   { label: "Hotels", value: 990, color: "var(--series-2)" },
-  { label: "Camping", value: 166, color: "var(--series-3)" },
+  { label: "Camping", value: 136, color: "var(--series-3)" },
   { label: "Food & Supplies", value: 719, color: "var(--series-4)" },
   { label: "Park Fees (pass)", value: 80, color: "var(--series-6)" }
 ];
